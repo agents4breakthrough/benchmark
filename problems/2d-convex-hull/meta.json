@@ -1,0 +1,40 @@
+{
+  "id": "2d-convex-hull",
+  "number": 28,
+  "title": "Draw the convex hull of 10 million points faster",
+  "family": "Geometry",
+  "problem": "2D convex hull",
+  "summary": "The smallest polygon containing all the points.",
+  "difficulty": "Medium",
+  "points": 50,
+  "record": {
+    "holder": "Graham (1972) and Andrew (1979) algorithms",
+    "value": "O(n log n) classic and variants",
+    "unit": "GB/s",
+    "source_name": "Wikipedia, Convex hull algorithms",
+    "source_url": "https://en.wikipedia.org/wiki/Convex_hull_algorithms"
+  },
+  "measurement_protocol": "Convex hull of 10M random 2D points (hidden seed); correctness = same vertex set. Unit: seconds.",
+  "statement": "The smallest polygon containing all the points.",
+  "real_world_gain": "Mapping, robotics, computer graphics.",
+  "verification": "Same hull produced, then timing.",
+  "verification_tools": "scipy.spatial.ConvexHull as reference, benchmark",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> one 'x y' point per line. Print the convex hull vertices in counter-clockwise order starting from the lexicographically smallest point, one 'x y' per line, 6 decimals, exactly like the reference.",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "The smallest polygon containing all the points. Protocole : Convex hull of 10M random 2D points (hidden seed); correctness = same vertex set. Unit: seconds.",
+    "2_limite_actuelle": "Record actuel : O(n log n) classic and variants - detenu par Graham (1972) and Andrew (1979) algorithms (source : Wikipedia, Convex hull algorithms, https://en.wikipedia.org/wiki/Convex_hull_algorithms).",
+    "3_impact": "Mapping, robotics, computer graphics.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "source_manquante"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "very-large-integer-multiplication",
+  "number": 16,
+  "title": "Multiply 10,000-digit numbers faster (faster HTTPS everywhere)",
+  "family": "Arithmetic",
+  "problem": "Very large integer multiplication",
+  "summary": "Multiply numbers of thousands of digits, used in cryptography (the browser padlock).",
+  "difficulty": "Hard",
+  "points": 200,
+  "record": {
+    "holder": "Schönhage-Strassen (1971), implemented in GMP",
+    "value": "Record complexity: O(n log n) (Harvey & van der Hoeven, 2021)",
+    "unit": "GB/s",
+    "source_name": "Wikipedia, Multiplication algorithm",
+    "source_url": "https://en.wikipedia.org/wiki/Multiplication_algorithm"
+  },
+  "measurement_protocol": "Multiply two hidden 100,000-digit integers; correctness vs GMP. Unit: seconds.",
+  "statement": "Multiply numbers of thousands of digits, used in cryptography (the browser padlock).",
+  "real_world_gain": "Every secure HTTPS connection (the padlock in the address bar) is established faster.",
+  "verification": "Result must be identical to the reference multiplication on hidden big numbers, and faster.",
+  "verification_tools": "GMP as reference, hidden big-number tests, timed benchmark",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> the input has two lines, each a huge hexadecimal integer (no 0x prefix). Compute their exact product and print ONE line: '<first 32 hex chars of the product's lowercase hex representation (fewer if shorter)> <bit length of the product>', exactly like the reference.",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "Multiply numbers of thousands of digits, used in cryptography (the browser padlock). Protocole : Multiply two hidden 100,000-digit integers; correctness vs GMP. Unit: seconds.",
+    "2_limite_actuelle": "Record actuel : Record complexity: O(n log n) (Harvey & van der Hoeven, 2021) - detenu par Schönhage-Strassen (1971), implemented in GMP (source : Wikipedia, Multiplication algorithm, https://en.wikipedia.org/wiki/Multiplication_algorithm).",
+    "3_impact": "Every secure HTTPS connection (the padlock in the address bar) is established faster.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "mesure_programmee",
+  "speed_protocol": {
+    "oracle": [
+      "/opt/ref/ref_oracle",
+      "{file}"
+    ],
+    "solution_argv": [
+      "{sol}",
+      "{file}"
+    ],
+    "benchmark_bytes": 2097152,
+    "corpus_seed": "a4b-official-corpus-v1",
+    "runs": 5,
+    "margin": 0.05,
+    "pattern": null
+  }
+}

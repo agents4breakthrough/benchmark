@@ -1,0 +1,41 @@
+{
+  "id": "rank-of-the-3x3x3-multiplication-tensor",
+  "number": 23,
+  "title": "Reduce the operation count for multiplying three 3x3x3 matrices",
+  "family": "Linear algebra",
+  "problem": "Rank of the 3x3x3 multiplication tensor",
+  "summary": "Multiply three 3x3x3 objects with as few operations as possible.",
+  "difficulty": "Hard",
+  "points": 200,
+  "record": {
+    "holder": "Bläser and recent improvements",
+    "value": "Rank ≤ 23 (vs 27 naive)",
+    "unit": "GB/s",
+    "source_name": "Wikipedia, Tensor rank (Bläser 2003)",
+    "source_url": "https://en.wikipedia.org/wiki/Tensor_rank"
+  },
+  "measurement_protocol": "Verify the submitted tensor decomposition (exact reconstruction of the 3x3x3 multiplication table) and count scalar multiplications. Unit: rank.",
+  "statement": "Multiply three 3x3x3 objects with as few operations as possible.",
+  "real_world_gain": "Direct progress in computational complexity theory.",
+  "verification": "Count scalar multiplications and verify on the canonical basis.",
+  "verification_tools": "Tensor-rank verification script, Docker",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> the input file contains n (=3). Print r, then r triples of n x n matrices (a, b, c), each printed as one line of n*n row-major numbers: a bilinear algorithm A.B = sum_t (a_t . A) * (b_t . B) * c_t, i.e. the matrix-multiplication tensor equals sum_t a_t (x) b_t (x) c_t. The verifier checks the tensor identity (atol 1e-6); score = r, FEWER is better (rank 27 = naive; the record is 23, Strassen).",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "mode": "check",
+  "lower_is_better": true,
+  "category": "independant-materiel",
+  "pedagogy": {
+    "1_protocole": "Multiply three 3x3x3 objects with as few operations as possible. Protocole : Verify the submitted tensor decomposition (exact reconstruction of the 3x3x3 multiplication table) and count scalar multiplications. Unit: rank.",
+    "2_limite_actuelle": "Record actuel : Rank ≤ 23 (vs 27 naive) - detenu par Bläser and recent improvements (source : Wikipedia, Tensor rank (Bläser 2003), https://en.wikipedia.org/wiki/Tensor_rank).",
+    "3_impact": "Direct progress in computational complexity theory.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  }
+}

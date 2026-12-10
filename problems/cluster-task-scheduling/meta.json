@@ -1,0 +1,40 @@
+{
+  "id": "cluster-task-scheduling",
+  "number": 12,
+  "title": "Organize a data center's tasks to save millions in electricity",
+  "family": "Scheduling",
+  "problem": "Cluster task scheduling",
+  "summary": "Decide which machine runs which task and when, in a data center.",
+  "difficulty": "Hard",
+  "points": 200,
+  "record": {
+    "holder": "Google internal heuristics (Borg), improved by AlphaEvolve (+0.7% compute)",
+    "value": "0.7% of compute saved (published result, May 2025)",
+    "unit": "GB/s",
+    "source_name": "Google DeepMind, AlphaEvolve blog (Borg scheduling)",
+    "source_url": "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/"
+  },
+  "measurement_protocol": "Replay a public Google cluster trace in the simulator; score = mean job completion time. Unit: seconds (or energy).",
+  "statement": "Decide which machine runs which task and when, in a data center.",
+  "real_world_gain": "0.7% of all Google compute is millions of dollars per year, and saved electricity.",
+  "verification": "Simulation on real traces: score = total time or energy, at equal results.",
+  "verification_tools": "Custom simulator + public Google cluster traces",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> first line 'M N' (machines, tasks), then N task durations (one per line). Print N lines: line t = machine index (0..M-1) assigned to task t. The verifier checks the assignment is valid (every task on exactly one machine) and scores makespan vs an LPT baseline: lower makespan = higher score.",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "mode": "check",
+  "category": "independant-materiel",
+  "pedagogy": {
+    "1_protocole": "Decide which machine runs which task and when, in a data center. Protocole : Replay a public Google cluster trace in the simulator; score = mean job completion time. Unit: seconds (or energy).",
+    "2_limite_actuelle": "Record actuel : 0.7% of compute saved (published result, May 2025) - detenu par Google internal heuristics (Borg), improved by AlphaEvolve (+0.7% compute) (source : Google DeepMind, AlphaEvolve blog (Borg scheduling), https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/).",
+    "3_impact": "0.7% of all Google compute is millions of dollars per year, and saved electricity.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  }
+}

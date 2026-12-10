@@ -1,0 +1,656 @@
+{
+  "schema_version": 1,
+  "description": "Official speed baselines X (Reference Machine v1). Measured ONCE offline on the Reference Machine and stored here; deployments and verifications LOAD this file and never re-measure it. To change an entry, re-measure offline (scripts/measure_baselines.sh), import it with scripts/import_baselines.py and commit the result (decision of 2026-12-09, point 1).",
+  "policy": {
+    "baseline_measured_once_offline": true,
+    "baseline_remeasured_on_deploy": false,
+    "baseline_timeout_seconds": 3600,
+    "submission_cap_seconds": 900,
+    "submission_over_cap_verdict": "not_measurable",
+    "runs": 5,
+    "aggregate": "geometric mean",
+    "margin": 0.05
+  },
+  "reference_machine": {
+    "version": "v1",
+    "partition": "1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm",
+    "partitions_per_machine": 2,
+    "note": "Provider, plan and hostname are internal (see common/reference_machine.py); only the frozen partition spec is public (GET /api/reference-machine)."
+  },
+  "problems": {
+    "b-tree-database-index": {
+      "status": "measured",
+      "value": 0.0197,
+      "unit": "GB/s",
+      "measured_at": "2026-12-10 01:20:13",
+      "commit": "ec79ea1",
+      "protocol": {
+        "corpus_bytes": 67108864,
+        "corpus_sha256": "b5e3cfcbf5597cfde12bc258c41e4d2400da97fd333688658022fbe13a236dfa",
+        "corpus_seed": "a4b-official-corpus-v1",
+        "runs": 5,
+        "command": "python3 /opt/verifier/speedlib.py bench",
+        "spec_version": "v1",
+        "partition_cpu": "0",
+        "cxxflags": "-O3 -lm",
+        "instance": "1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm",
+        "imported_at": "2026-12-10 01:21:34"
+      },
+      "runs": [
+        0.0201,
+        0.0182,
+        0.0197,
+        0.0206,
+        0.0199
+      ],
+      "source": " — ",
+      "source_commit": "recordman: SQLite B+ tree index (official SQLite, apt libsqlite3-dev on debian:13-slim)\nlibsqlite3-dev 3.46.1-7+deb13u2\nlibsqlite3-0 3.46.1-7+deb13u2\ngcc 14.2.0",
+      "reference": "best known world code, compiled in the verifier image with fixed flags (-O3)"
+    },
+    "crc32-checksum": {
+      "status": "measured",
+      "value": 2.9918,
+      "unit": "GB/s",
+      "measured_at": "2026-12-08 17:04:24",
+      "commit": null,
+      "protocol": {
+        "corpus_bytes": 1073741824,
+        "corpus_sha256": "15216313cdd677fb4632daf1e14e5efa6712831620831f384531507e8611e4f7",
+        "corpus_seed": "a4b-official-corpus-v1",
+        "runs": 5,
+        "command": "python3 /opt/verifier/speedlib.py bench",
+        "spec_version": "v1",
+        "partition_cpu": "0",
+        "cxxflags": "-O3 -lm",
+        "instance": "Reference Machine v1 — 1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm"
+      },
+      "runs": [
+        3.0393,
+        2.9684,
+        2.9184,
+        3.0296,
+        3.0049
+      ],
+      "source": " — ",
+      "source_commit": null
+    },
+    "dna-sequence-alignment": {
+      "status": "measured",
+      "value": 0.014,
+      "unit": "GB/s",
+      "measured_at": "2026-12-08 22:56:24",
+      "commit": null,
+      "protocol": {
+        "corpus_bytes": 268435456,
+        "corpus_sha256": "8f4b1c253f95d2d4bd58cd1bf809a4b0cd88d4c3ddcbb75b82ca42683b20e09c",
+        "corpus_seed": "a4b-official-corpus-v1",
+        "runs": 5,
+        "command": "python3 /opt/verifier/speedlib.py bench",
+        "spec_version": "v1",
+        "partition_cpu": "0",
+        "cxxflags": "-O3 -lm",
+        "instance": "Reference Machine v1 — 1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm"
+      },
+      "runs": [
+        0.0132,
+        0.0146,
+        0.0141,
+        0.0138,
+        0.0144
+      ],
+      "source": " — ",
+      "source_commit": "3c28777e7e2dcc90f825de1b9f17a89cca7d4452"
+    },
+    "edit-distance-levenshtein": {
+      "status": "measured",
+      "value": 0.1065,
+      "unit": "GB/s",
+      "measured_at": "2026-12-10 00:40:20",
+      "commit": "308969f",
+      "protocol": {
+        "corpus_bytes": 268435456,
+        "corpus_sha256": "1e576d52d81eaad3af849410b856a41130f2136ba4f0070a80519ea138447d6f",
+        "corpus_seed": "a4b-official-corpus-v1",
+        "runs": 5,
+        "command": "python3 /opt/verifier/speedlib.py bench",
+        "spec_version": "v1",
+        "partition_cpu": "0",
+        "cxxflags": "-O3 -lm",
+        "instance": "1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm",
+        "imported_at": "2026-12-10 00:45:02"
+      },
+      "runs": [
+        0.0946,
+        0.1075,
+        0.111,
+        0.1101,
+        0.1101
+      ],
+      "source": " — ",
+      "source_commit": "edlib 1.2.7-6+b3",
+      "reference": "best known world code, compiled in the verifier image with fixed flags (-O3)"
+    },
+    "fast-fourier-transform-fft-of-2-k-points": {
+      "status": "measured",
+      "value": 0.3558,
+      "unit": "GB/s",
+      "measured_at": "2026-12-09 23:55:44",
+      "commit": "3dbd115",
+      "protocol": {
+        "corpus_bytes": 268435456,
+        "corpus_sha256": "6d83b015f412ce52e24768d2731fa1e81ea4e9dd7b354033d28d215ecc816a27",
+        "corpus_seed": "a4b-official-corpus-v1",
+        "runs": 5,
+        "command": "python3 /opt/verifier/speedlib.py bench",
+        "spec_version": "v1",
+        "partition_cpu": "0",
+        "cxxflags": "-O3 -lm",
+        "instance": "1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm",
+        "imported_at": "2026-12-09 23:59:28"
+      },
+      "runs": [
+        0.3618,
+        0.3495,
+        0.344,
+        0.3589,
+        0.3653
+      ],
+      "source": " — ",
+      "source_commit": "fftw3 3.3.10-2+b1\nfftw3 3.3.10-2+b1",
+      "reference": "best known world code, compiled in the verifier image with fixed flags (-O3)"
+    },
+    "fast-hash": {
+      "status": "measured",
+      "value": 7.9834,
+      "unit": "GB/s",
+      "measured_at": "2026-12-08 22:02:34",
+      "commit": null,
+      "protocol": {
+        "corpus_bytes": 1073741824,
+        "corpus_sha256": "15216313cdd677fb4632daf1e14e5efa6712831620831f384531507e8611e4f7",
+        "corpus_seed": "a4b-official-corpus-v1",
+        "runs": 5,
+        "command": "python3 /opt/verifier/speedlib.py bench",
+        "spec_version": "v1",
+        "partition_cpu": "0",
+        "cxxflags": "-O3 -lm",
+        "instance": "Reference Machine v1 — 1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm"
+      },
+      "runs": [
+        8.2916,
+        7.3331,
+        8.0446,
+        7.8803,
+        8.4131
+      ],
+      "source": " — ",
+      "source_commit": null
+    },
+    "fast-integer-array-sort": {
+      "status": "measured",
+      "value": 0.135,
+      "unit": "GB/s",
+      "measured_at": "2026-12-08 22:57:39",
+      "commit": null,
+      "protocol": {
+        "corpus_bytes": 536870912,
+        "corpus_sha256": "5cc24700a3e3133adc6f94d954523d42c95e26faedc878f062ef93672558ab7e",
+        "corpus_seed": "a4b-official-corpus-v1",
+        "runs": 5,
+        "command": "python3 /opt/verifier/speedlib.py bench",
+        "spec_version": "v1",
+        "partition_cpu": "0",
+        "cxxflags": "-O3 -lm",
+        "instance": "Reference Machine v1 — 1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm"
+      },
+      "runs": [
+        0.1326,
+        0.1344,
+        0.1348,
+        0.136,
+        0.1373
+      ],
+      "source": " — ",
+      "source_commit": "recordman: std::sort (introsort) from libstdc++ (system g++ of debian:13-slim)\ngcc 14.2.0\ng++ 14.2.0\nlibstdc++6 14.2.0-19"
+    },
+    "float-to-text-dtoa": {
+      "status": "measured",
+      "value": 0.1633,
+      "unit": "GB/s",
+      "measured_at": "2026-12-09 23:56:36",
+      "commit": "3dbd115",
+      "protocol": {
+        "corpus_bytes": 268435456,
+        "corpus_sha256": "ad97e3e421f953987f809a1516cbd34f28a5d049adfdc94fb6e74ce718d7aab5",
+        "corpus_seed": "a4b-official-corpus-v1",
+        "runs": 5,
+        "command": "python3 /opt/verifier/speedlib.py bench",
+        "spec_version": "v1",
+        "partition_cpu": "0",
+        "cxxflags": "-O3 -lm",
+        "instance": "1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm",
+        "imported_at": "2026-12-09 23:59:28"
+      },
+      "runs": [
+        0.1704,
+        0.1568,
+        0.1559,
+        0.1671,
+        0.1669
+      ],
+      "source": " — ",
+      "source_commit": "72e18e8d14d4392a4a3261f37cde248e4fbedbec",
+      "reference": "best known world code, compiled in the verifier image with fixed flags (-O3)"
+    },
+    "general-purpose-memory-allocator": {
+      "status": "measured",
+      "value": 0.0149,
+      "unit": "GB/s",
+      "measured_at": "2026-12-08 23:00:04",
+      "commit": null,
+      "protocol": {
+        "corpus_bytes": 268435456,
+        "corpus_sha256": "2b494ddc9e027ff720ed5bec798d0085c5455a289081e2dcba1de38ec008ae87",
+        "corpus_seed": "a4b-official-corpus-v1",
+        "runs": 5,
+        "command": "python3 /opt/verifier/speedlib.py bench",
+        "spec_version": "v1",
+        "partition_cpu": "0",
+        "cxxflags": "-O3 -lm",
+        "instance": "Reference Machine v1 — 1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm"
+      },
+      "runs": [
+        0.0136,
+        0.0158,
+        0.0151,
+        0.0152,
+        0.0147
+      ],
+      "source": " — ",
+      "source_commit": "recordman: mimalloc (Microsoft), apt libmimalloc-dev on debian:13-slim\nlibmimalloc-dev 3.0.1+ds-2.1\nlibmimalloc3 3.0.1+ds-2.1\ngcc 14.2.0"
+    },
+    "hash-table-dictionary": {
+      "status": "measured",
+      "value": 0.072,
+      "unit": "GB/s",
+      "measured_at": "2026-12-08 23:01:06",
+      "commit": null,
+      "protocol": {
+        "corpus_bytes": 268435456,
+        "corpus_sha256": "46b2f7fb62df8ddd186aec5229a71e143bb3c2a2d6c6367f0aa5670cb8eba90c",
+        "corpus_seed": "a4b-official-corpus-v1",
+        "runs": 5,
+        "command": "python3 /opt/verifier/speedlib.py bench",
+        "spec_version": "v1",
+        "partition_cpu": "0",
+        "cxxflags": "-O3 -lm",
+        "instance": "Reference Machine v1 — 1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm"
+      },
+      "runs": [
+        0.0722,
+        0.0695,
+        0.0762,
+        0.0719,
+        0.0706
+      ],
+      "source": " — ",
+      "source_commit": "recordman: absl::flat_hash_map (Google SwissTable), abseil-cpp apt libabsl-dev on debian:13-slim\nlibabsl-dev 20240722.0-4\ngcc 14.2.0\nlibstdc++6 14.2.0-19"
+    },
+    "integer-to-text-itoa": {
+      "status": "measured",
+      "value": 0.0805,
+      "unit": "GB/s",
+      "measured_at": "2026-12-08 23:01:58",
+      "commit": null,
+      "protocol": {
+        "corpus_bytes": 268435456,
+        "corpus_sha256": "24e7a5364ecb7d973d11ec348f2b258bf99f301164b57bc89a06e0e07792c3a6",
+        "corpus_seed": "a4b-official-corpus-v1",
+        "runs": 5,
+        "command": "python3 /opt/verifier/speedlib.py bench",
+        "spec_version": "v1",
+        "partition_cpu": "0",
+        "cxxflags": "-O3 -lm",
+        "instance": "Reference Machine v1 — 1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm"
+      },
+      "runs": [
+        0.0727,
+        0.0829,
+        0.0825,
+        0.0824,
+        0.0824
+      ],
+      "source": " — ",
+      "source_commit": "14.2.0"
+    },
+    "json-parse": {
+      "status": "measured",
+      "value": 0.0607,
+      "unit": "GB/s",
+      "measured_at": "2026-12-09 22:33:31",
+      "commit": null,
+      "protocol": {
+        "corpus_bytes": 67108864,
+        "corpus_sha256": "94ed6c790188d211c2fb66a86f954aaa6d17136bbd122039ec3f2fc4d1e46a63",
+        "corpus_seed": "a4b-official-corpus-v1",
+        "runs": 5,
+        "command": "python3 /opt/verifier/speedlib.py bench",
+        "spec_version": "v1",
+        "partition_cpu": "0",
+        "cxxflags": "-O3 -lm",
+        "instance": "Reference Machine v1 — 1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm"
+      },
+      "runs": [
+        0.06,
+        0.0596,
+        0.0579,
+        0.0621,
+        0.0641
+      ],
+      "source": " — ",
+      "source_commit": null
+    },
+    "large-matrix-transpose": {
+      "status": "measured",
+      "value": 0.1528,
+      "unit": "GB/s",
+      "measured_at": "2026-12-08 23:03:35",
+      "commit": null,
+      "protocol": {
+        "corpus_bytes": 536870912,
+        "corpus_sha256": "1d3b581eb4caa2bbe1167b0bb0e09ba972a3aa7366e431f2a08bb8be3488e425",
+        "corpus_seed": "a4b-official-corpus-v1",
+        "runs": 5,
+        "command": "python3 /opt/verifier/speedlib.py bench",
+        "spec_version": "v1",
+        "partition_cpu": "0",
+        "cxxflags": "-O3 -lm",
+        "instance": "Reference Machine v1 — 1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm"
+      },
+      "runs": [
+        0.1234,
+        0.1228,
+        0.1425,
+        0.1959,
+        0.1968
+      ],
+      "source": " — ",
+      "source_commit": "numpy 1:2.2.4+ds-1"
+    },
+    "memory-copy-memcpy": {
+      "status": "measured",
+      "value": 0.5063,
+      "unit": "GB/s",
+      "measured_at": "2026-12-08 23:04:19",
+      "commit": null,
+      "protocol": {
+        "corpus_bytes": 1073741824,
+        "corpus_sha256": "15216313cdd677fb4632daf1e14e5efa6712831620831f384531507e8611e4f7",
+        "corpus_seed": "a4b-official-corpus-v1",
+        "runs": 5,
+        "command": "python3 /opt/verifier/speedlib.py bench",
+        "spec_version": "v1",
+        "partition_cpu": "0",
+        "cxxflags": "-O3 -lm",
+        "instance": "Reference Machine v1 — 1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm"
+      },
+      "runs": [
+        0.2804,
+        0.5663,
+        0.595,
+        0.5863,
+        0.6005
+      ],
+      "source": " — ",
+      "source_commit": null
+    },
+    "priority-queue-heap": {
+      "status": "measured",
+      "value": 0.0966,
+      "unit": "GB/s",
+      "measured_at": "2026-12-08 22:14:42",
+      "commit": null,
+      "protocol": {
+        "corpus_bytes": 268435456,
+        "corpus_sha256": "c14c1134d0e56caa8322e6d30e18137ab74b8f61baead697b9fa55f09f75bfcd",
+        "corpus_seed": "a4b-official-corpus-v1",
+        "runs": 5,
+        "command": "python3 /opt/verifier/speedlib.py bench",
+        "spec_version": "v1",
+        "partition_cpu": "0",
+        "cxxflags": "-O3 -lm",
+        "instance": "Reference Machine v1 — 1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm"
+      },
+      "runs": [
+        0.0967,
+        0.0954,
+        0.097,
+        0.0964,
+        0.0975
+      ],
+      "source": " — ",
+      "source_commit": "recordman: std::priority_queue (binary heap) from libstdc++ (system g++ of debian:13-slim)\ngcc 14.2.0\ng++ 14.2.0\nlibstdc++6 14.2.0-19"
+    },
+    "regular-expression-search": {
+      "status": "measured",
+      "value": 0.6002,
+      "unit": "GB/s",
+      "measured_at": "2026-12-08 21:55:29",
+      "commit": null,
+      "protocol": {
+        "corpus_bytes": 1073741824,
+        "corpus_sha256": "ffbd64eb24f59a7d58b5a914c27e1cfe15ae8fc89fa29ed8476bf4d6aeb6623f",
+        "corpus_seed": "a4b-official-corpus-v1",
+        "runs": 5,
+        "command": "python3 /opt/verifier/speedlib.py bench",
+        "spec_version": "v1",
+        "partition_cpu": "0",
+        "cxxflags": "-O3 -lm",
+        "instance": "Reference Machine v1 — 1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm"
+      },
+      "runs": [
+        0.5083,
+        0.6227,
+        0.6164,
+        0.635,
+        0.6289
+      ],
+      "source": " — ",
+      "source_commit": null
+    },
+    "sha-256-hashing": {
+      "status": "measured",
+      "value": 1.6511,
+      "unit": "GB/s",
+      "measured_at": "2026-12-08 17:05:09",
+      "commit": null,
+      "protocol": {
+        "corpus_bytes": 1073741824,
+        "corpus_sha256": "15216313cdd677fb4632daf1e14e5efa6712831620831f384531507e8611e4f7",
+        "corpus_seed": "a4b-official-corpus-v1",
+        "runs": 5,
+        "command": "python3 /opt/verifier/speedlib.py bench",
+        "spec_version": "v1",
+        "partition_cpu": "0",
+        "cxxflags": "-O3 -lm",
+        "instance": "Reference Machine v1 — 1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm"
+      },
+      "runs": [
+        1.6693,
+        1.6313,
+        1.669,
+        1.632,
+        1.6542
+      ],
+      "source": " — ",
+      "source_commit": null
+    },
+    "sparse-matrix-vector-multiply-spmv": {
+      "status": "measured",
+      "value": 0.0924,
+      "unit": "GB/s",
+      "measured_at": "2026-12-09 23:57:44",
+      "commit": "3dbd115",
+      "protocol": {
+        "corpus_bytes": 268435456,
+        "corpus_sha256": "61e783154b6490d11c6d5f392d0765afc797dd9b46496f1298e6742e8a845bd5",
+        "corpus_seed": "a4b-official-corpus-v1",
+        "runs": 5,
+        "command": "python3 /opt/verifier/speedlib.py bench",
+        "spec_version": "v1",
+        "partition_cpu": "0",
+        "cxxflags": "-O3 -lm",
+        "instance": "1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm",
+        "imported_at": "2026-12-09 23:59:28"
+      },
+      "runs": [
+        0.09,
+        0.0942,
+        0.0917,
+        0.0941,
+        0.092
+      ],
+      "source": " — ",
+      "source_commit": "suitesparse 1:7.10.1+dfsg-1\nsuitesparse 1:7.10.1+dfsg-1",
+      "reference": "best known world code, compiled in the verifier image with fixed flags (-O3)"
+    },
+    "string-search": {
+      "status": "measured",
+      "value": 6.7985,
+      "unit": "GB/s",
+      "measured_at": "2026-12-08 17:14:04",
+      "commit": null,
+      "protocol": {
+        "corpus_bytes": 1073741824,
+        "corpus_sha256": "15216313cdd677fb4632daf1e14e5efa6712831620831f384531507e8611e4f7",
+        "corpus_seed": "a4b-official-corpus-v1",
+        "runs": 5,
+        "command": "python3 /opt/verifier/speedlib.py bench",
+        "spec_version": "v1",
+        "partition_cpu": "0",
+        "cxxflags": "-O3 -lm",
+        "instance": "Reference Machine v1 — 1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm"
+      },
+      "runs": [
+        6.4017,
+        6.8106,
+        6.985,
+        6.8019,
+        7.011
+      ],
+      "source": " — ",
+      "source_commit": null
+    },
+    "suffix-array-construction": {
+      "status": "measured",
+      "value": 0.0124,
+      "unit": "GB/s",
+      "measured_at": "2026-12-10 00:41:16",
+      "commit": "308969f",
+      "protocol": {
+        "corpus_bytes": 67108864,
+        "corpus_sha256": "3838cd67379f32a0c4e4e2b00c7c243a5702a43c65d4940df85115cc55daea0b",
+        "corpus_seed": "a4b-official-corpus-v1",
+        "runs": 5,
+        "command": "python3 /opt/verifier/speedlib.py bench",
+        "spec_version": "v1",
+        "partition_cpu": "0",
+        "cxxflags": "-O3 -lm",
+        "instance": "1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm",
+        "imported_at": "2026-12-10 00:45:02"
+      },
+      "runs": [
+        0.0121,
+        0.0125,
+        0.0124,
+        0.0125,
+        0.0126
+      ],
+      "source": " — ",
+      "source_commit": "divsufsort 2.0.1-6+b1",
+      "reference": "best known world code, compiled in the verifier image with fixed flags (-O3)"
+    },
+    "utf-8-validation": {
+      "status": "measured",
+      "value": 4.3659,
+      "unit": "GB/s",
+      "measured_at": "2026-12-08 21:56:36",
+      "commit": null,
+      "protocol": {
+        "corpus_bytes": 3221225472,
+        "corpus_sha256": "bccdff1e630aaff7a2f17688106b5266939d8e06afd6f1fd45d476a44530ed6e",
+        "corpus_seed": "a4b-official-corpus-v1",
+        "runs": 5,
+        "command": "python3 /opt/verifier/speedlib.py bench",
+        "spec_version": "v1",
+        "partition_cpu": "0",
+        "cxxflags": "-O3 -lm",
+        "instance": "Reference Machine v1 — 1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm"
+      },
+      "runs": [
+        1.1594,
+        6.1136,
+        6.1347,
+        6.0074,
+        6.0723
+      ],
+      "source": " — ",
+      "source_commit": "9392cd2a86fbf5639facf778f0da6888b19cb90b"
+    },
+    "very-large-integer-multiplication": {
+      "status": "measured",
+      "value": 0.0784,
+      "unit": "GB/s",
+      "measured_at": "2026-12-08 22:15:26",
+      "commit": null,
+      "protocol": {
+        "corpus_bytes": 2097152,
+        "corpus_sha256": "0e0a0af1716586d24de0ee847bef454a14b5d86e30692bda592fe54949fc68fc",
+        "corpus_seed": "a4b-official-corpus-v1",
+        "runs": 5,
+        "command": "python3 /opt/verifier/speedlib.py bench",
+        "spec_version": "v1",
+        "partition_cpu": "0",
+        "cxxflags": "-O3 -lm",
+        "instance": "Reference Machine v1 — 1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm"
+      },
+      "runs": [
+        0.077,
+        0.0792,
+        0.0772,
+        0.079,
+        0.0799
+      ],
+      "source": " — ",
+      "source_commit": "recordman: GMP mpz_mul (Schönhage-Strassen), apt libgmp-dev on debian:13-slim\nlibgmp-dev 2:6.3.0+dfsg-3\nlibgmp10 2:6.3.0+dfsg-3\ngcc 14.2.0"
+    },
+    "x86-64-code-generation": {
+      "status": "measured",
+      "value": 0.0383,
+      "unit": "GB/s",
+      "measured_at": "2026-12-09 09:31:47",
+      "commit": null,
+      "protocol": {
+        "corpus_bytes": 33554432,
+        "corpus_sha256": "d2532f1c37874e637efc19fa37de0dd229c263b367a6f764cf7d4ed810f32035",
+        "corpus_seed": "a4b-official-corpus-v1",
+        "runs": 5,
+        "command": "python3 /opt/verifier/speedlib.py bench",
+        "spec_version": "v1",
+        "partition_cpu": "0",
+        "cxxflags": "-O3 -lm",
+        "instance": "Reference Machine v1 — 1 pinned vCPU (cpuset), 4 GB RAM, Debian 13, gcc -O3 -lm"
+      },
+      "runs": [
+        0.0,
+        0.1825,
+        0.2976,
+        0.215,
+        0.2892
+      ],
+      "source": " — ",
+      "source_commit": "recordman: LLVM/clang x86-64 code generator (apt clang on debian:13-slim), fixed flags: clang -O2 -c\nclang 1:19.0-63\nDebian clang version 19.1.7 (3+b1)\ngcc 14.2.0"
+    }
+  },
+  "notes": "Imported from the Reference Machine's data/baselines measurements on 2026-12-09. `commit` is null for those entries: the repository commit at measurement time was not recorded (new measurements are imported with their commit). The corpora of crc32-checksum, sha-256-hashing and string-search were rebuilt deterministically from the stored protocol (shared generator, same seed and size) when they were found missing on the machine; their SHA-256 is recorded above. b-tree-database-index was reactivated on 2026-12-10 with a 64 MiB ops corpus (its 256 MiB protocol cost grew faster than the corpus) and is measured like every other speed problem."
+}

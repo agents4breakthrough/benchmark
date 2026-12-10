@@ -1,0 +1,40 @@
+{
+  "id": "kissing-number-in-dimension-11",
+  "number": 19,
+  "title": "Surround a sphere with 594 spheres in dimension 11 (beat 593)",
+  "family": "Combinatorial geometry",
+  "problem": "Kissing number in dimension 11",
+  "summary": "How many identical spheres can touch a central sphere without touching each other, in 11 dimensions.",
+  "difficulty": "Very hard",
+  "points": 1000,
+  "record": {
+    "holder": "AlphaEvolve (Google DeepMind, 2025)",
+    "value": "593 spheres (May 2025)",
+    "unit": "GB/s",
+    "source_name": "Google DeepMind, AlphaEvolve blog (kissing number, dimension 11)",
+    "source_url": "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/"
+  },
+  "measurement_protocol": "Check the sphere configuration: all pairwise distances >= 2 in dimension 11. Unit: number of spheres.",
+  "statement": "How many identical spheres can touch a central sphere without touching each other, in 11 dimensions.",
+  "real_world_gain": "These packings build the error-correcting codes of WiFi, 5G and hard drives, and describe crystals.",
+  "verification": "Run the proposed configuration through a program checking no sphere penetrates another, and count.",
+  "verification_tools": "Geometric verification script (distance computation), executable certificate in Docker",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> the input file contains the dimension d. Print k, then k lines of d floats: unit vectors on the sphere S^(d-1) such that every pair has dot product <= 1/2 (a kissing configuration). The verifier checks unit norms and pairwise dot <= 0.5 + 1e-9; score = k (higher is better).",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "mode": "check",
+  "category": "independant-materiel",
+  "pedagogy": {
+    "1_protocole": "How many identical spheres can touch a central sphere without touching each other, in 11 dimensions. Protocole : Check the sphere configuration: all pairwise distances >= 2 in dimension 11. Unit: number of spheres.",
+    "2_limite_actuelle": "Record actuel : 593 spheres (May 2025) - detenu par AlphaEvolve (Google DeepMind, 2025) (source : Google DeepMind, AlphaEvolve blog (kissing number, dimension 11), https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/).",
+    "3_impact": "These packings build the error-correcting codes of WiFi, 5G and hard drives, and describe crystals.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  }
+}

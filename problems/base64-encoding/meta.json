@@ -1,0 +1,40 @@
+{
+  "id": "base64-encoding",
+  "number": 32,
+  "title": "Encode a file to Base64 twice as fast",
+  "family": "Encoding",
+  "problem": "Base64 encoding",
+  "summary": "Turn a binary file into web-safe text.",
+  "difficulty": "Easy",
+  "points": 10,
+  "record": {
+    "holder": "Recent SIMD implementations",
+    "value": "Baseline = standard Base64, throughput measured at launch",
+    "unit": "GB/s",
+    "source_name": "RFC 4648 (official spec)",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc4648"
+  },
+  "measurement_protocol": "Encode 10 GB (hidden); correctness = byte-identical output. Unit: GB/s.",
+  "statement": "Turn a binary file into web-safe text.",
+  "real_world_gain": "Embedded images in web pages, APIs, emails: everywhere on the web.",
+  "verification": "Same output as the reference, then timing.",
+  "verification_tools": "Standard base64 as reference, hyperfine",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> print the base64 encoding (standard alphabet, no line wraps) of the file's raw bytes to stdout.",
+  "hidden_tests": "Input file generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "Turn a binary file into web-safe text. Protocole : Encode 10 GB (hidden); correctness = byte-identical output. Unit: GB/s.",
+    "2_limite_actuelle": "Record actuel : Baseline = standard Base64, throughput measured at launch - detenu par Recent SIMD implementations (source : RFC 4648 (official spec), https://www.rfc-editor.org/rfc/rfc4648).",
+    "3_impact": "Embedded images in web pages, APIs, emails: everywhere on the web.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "source_manquante"
+}

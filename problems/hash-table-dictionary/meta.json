@@ -1,0 +1,55 @@
+{
+  "id": "hash-table-dictionary",
+  "number": 9,
+  "title": "Find a value in a 100-million-entry table in nanoseconds",
+  "family": "Data structures",
+  "problem": "Hash table (dictionary)",
+  "summary": "Retrieve a value from its key almost instantly, even with billions of entries.",
+  "difficulty": "Medium",
+  "points": 50,
+  "record": {
+    "holder": "Standard open-addressing tables (Google SwissTable)",
+    "value": "Baseline = standard open hash table, ~30 ns/lookup measured at launch",
+    "unit": "GB/s",
+    "source_name": "cppreference std::unordered_map",
+    "source_url": "https://en.cppreference.com/w/cpp/container/unordered_map"
+  },
+  "measurement_protocol": "10M lookups on a 100M-entry table (hidden keys); correctness vs std::unordered_map. Unit: ns/lookup.",
+  "statement": "Retrieve a value from its key almost instantly, even with billions of entries.",
+  "real_world_gain": "Every app (dictionaries, caches, sessions) gets snappier; fewer servers needed.",
+  "verification": "Same operations, same results as the reference, timed on hidden key sets.",
+  "verification_tools": "Custom benchmark + semantic check, hidden keys",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> ops file: 'i <key> <value>' inserts, 'g <key>' looks up. For each 'g' line print the value or MISSING, in op order, one per line. Empty lines are ignored.",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "Retrieve a value from its key almost instantly, even with billions of entries. Protocole : 10M lookups on a 100M-entry table (hidden keys); correctness vs std::unordered_map. Unit: ns/lookup.",
+    "2_limite_actuelle": "Record actuel : Baseline = standard open hash table, ~30 ns/lookup measured at launch - detenu par Standard open-addressing tables (Google SwissTable) (source : cppreference std::unordered_map, https://en.cppreference.com/w/cpp/container/unordered_map).",
+    "3_impact": "Every app (dictionaries, caches, sessions) gets snappier; fewer servers needed.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "mesure_programmee",
+  "speed_protocol": {
+    "oracle": [
+      "/opt/ref/ref_oracle",
+      "{file}"
+    ],
+    "solution_argv": [
+      "{sol}",
+      "{file}"
+    ],
+    "benchmark_bytes": 268435456,
+    "corpus_seed": "a4b-official-corpus-v1",
+    "runs": 5,
+    "margin": 0.05,
+    "pattern": null
+  }
+}

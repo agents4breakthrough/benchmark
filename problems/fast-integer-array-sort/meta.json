@@ -1,0 +1,55 @@
+{
+  "id": "fast-integer-array-sort",
+  "number": 3,
+  "title": "Sort a billion numbers faster than the current method",
+  "family": "Sorting",
+  "problem": "Fast integer array sort",
+  "summary": "Sort a list of numbers from smallest to largest, as fast as possible.",
+  "difficulty": "Medium",
+  "points": 50,
+  "record": {
+    "holder": "std::sort (AlphaDev beat it in 2023)",
+    "value": "Baseline = std::sort (introsort), timed at launch on standard VM (4 vCPU) for 1e9 ints",
+    "unit": "GB/s",
+    "source_name": "cppreference std::sort",
+    "source_url": "https://en.cppreference.com/w/cpp/algorithm/sort"
+  },
+  "measurement_protocol": "Sort 1e9 shuffled int32 (hidden seed) on 4 vCPU / 8 GB VM; 5 runs, mean; correctness = sorted + valid permutation. Unit: seconds.",
+  "statement": "Sort a list of numbers from smallest to largest, as fast as possible.",
+  "real_world_gain": "Search rankings, customer databases, log sorting: everyone sorts constantly.",
+  "verification": "Output must be sorted with exactly the same elements, then timed on hidden lists.",
+  "verification_tools": "Google Benchmark or criterion.rs, hidden datasets, hyperfine",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> the input has one unsigned integer per line. Sort them ascending (std::sort semantics) and print ONE line: '<count> <sum of all elements mod 2^64 as 16 lowercase hex digits> <first element> <last element>' (first/last = 0 if the input is empty), exactly like the reference.",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "Sort a list of numbers from smallest to largest, as fast as possible. Protocole : Sort 1e9 shuffled int32 (hidden seed) on 4 vCPU / 8 GB VM; 5 runs, mean; correctness = sorted + valid permutation. Unit: seconds.",
+    "2_limite_actuelle": "Record actuel : Baseline = std::sort (introsort), timed at launch on standard VM (4 vCPU) for 1e9 ints - detenu par std::sort (AlphaDev beat it in 2023) (source : cppreference std::sort, https://en.cppreference.com/w/cpp/algorithm/sort).",
+    "3_impact": "Search rankings, customer databases, log sorting: everyone sorts constantly.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "mesure_programmee",
+  "speed_protocol": {
+    "oracle": [
+      "/opt/ref/ref_oracle",
+      "{file}"
+    ],
+    "solution_argv": [
+      "{sol}",
+      "{file}"
+    ],
+    "benchmark_bytes": 536870912,
+    "corpus_seed": "a4b-official-corpus-v1",
+    "runs": 5,
+    "margin": 0.05,
+    "pattern": null
+  }
+}

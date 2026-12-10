@@ -1,0 +1,41 @@
+{
+  "id": "shortest-path-in-a-weighted-graph",
+  "number": 15,
+  "title": "Compute a GPS shortest route in one second",
+  "family": "Graphs",
+  "problem": "Shortest path in a weighted graph",
+  "summary": "Find the shortest route between two points of a network (roads, internet, deliveries).",
+  "difficulty": "Medium",
+  "points": 50,
+  "record": {
+    "holder": "Dijkstra (1956) and modern variants",
+    "value": "O(E + V log V) with a binary heap (classic record)",
+    "unit": "GB/s",
+    "source_name": "Dijkstra 1956, Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm"
+  },
+  "measurement_protocol": "Shortest path on hidden DIMACS graphs (1M nodes); correctness = same distance. Unit: seconds.",
+  "statement": "Find the shortest route between two points of a network (roads, internet, deliveries).",
+  "real_world_gain": "A GPS computing your route in one second; cheaper deliveries; faster internet routing.",
+  "verification": "Must find a path as short as the reference, computed faster, on hidden graphs.",
+  "verification_tools": "DIMACS graph benchmarks, same-distance check",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> first line 'N M', then M directed edges 'u v w' (float weight), last line = source vertex. Print the shortest-path distance from the source to every vertex 0..N-1, one per line, 6 decimals (INF if unreachable). Tolerance 1e-6.",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "numeric_tolerance": 1e-06,
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "Find the shortest route between two points of a network (roads, internet, deliveries). Protocole : Shortest path on hidden DIMACS graphs (1M nodes); correctness = same distance. Unit: seconds.",
+    "2_limite_actuelle": "Record actuel : O(E + V log V) with a binary heap (classic record) - detenu par Dijkstra (1956) and modern variants (source : Dijkstra 1956, Wikipedia, https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm).",
+    "3_impact": "A GPS computing your route in one second; cheaper deliveries; faster internet routing.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "source_manquante"
+}

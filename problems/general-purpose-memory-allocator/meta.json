@@ -1,0 +1,56 @@
+{
+  "id": "general-purpose-memory-allocator",
+  "number": 11,
+  "title": "Make program memory faster and leak-free",
+  "family": "Memory",
+  "problem": "General-purpose memory allocator",
+  "summary": "The system component that lends and takes back memory for programs.",
+  "difficulty": "Medium",
+  "points": 50,
+  "record": {
+    "holder": "mimalloc (Microsoft), jemalloc (Meta)",
+    "value": "Baseline = mimalloc v2, benchmark measured at launch",
+    "unit": "GB/s",
+    "source_name": "mimalloc (Microsoft), official repo",
+    "source_url": "https://github.com/microsoft/mimalloc"
+  },
+  "measurement_protocol": "malloc/free stress benchmark (1e9 ops, hidden pattern); leak check with valgrind. Unit: seconds.",
+  "statement": "The system component that lends and takes back memory for programs.",
+  "real_world_gain": "Programs crash less and run faster just by swapping this component.",
+  "verification": "No behavior change, no memory leaks, and a standard benchmark speedup.",
+  "verification_tools": "valgrind and heaptrack for leaks, stress benchmark, Docker",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> malloc/free workload ops file: 'a <size>' allocates <size> bytes (allocation ids are 0,1,2,... in order of 'a' ops), fills block[j] = (j*131 + id*7) mod 256, and prints the FNV-1a-64 checksum of the block as 16 lowercase hex digits (or FAIL if impossible); 'f <id>' frees allocation id and prints nothing. Empty lines are ignored. The verifier compares your output byte-for-byte with the mimalloc reference and then times you vs it.",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "mode": "timed_check",
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "The system component that lends and takes back memory for programs. Protocole : malloc/free stress benchmark (1e9 ops, hidden pattern); leak check with valgrind. Unit: seconds.",
+    "2_limite_actuelle": "Record actuel : Baseline = mimalloc v2, benchmark measured at launch - detenu par mimalloc (Microsoft), jemalloc (Meta) (source : mimalloc (Microsoft), official repo, https://github.com/microsoft/mimalloc).",
+    "3_impact": "Programs crash less and run faster just by swapping this component.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "mesure_programmee",
+  "speed_protocol": {
+    "oracle": [
+      "/opt/ref/ref_oracle",
+      "{file}"
+    ],
+    "solution_argv": [
+      "{sol}",
+      "{file}"
+    ],
+    "benchmark_bytes": 268435456,
+    "corpus_seed": "a4b-official-corpus-v1",
+    "runs": 5,
+    "margin": 0.05,
+    "pattern": null
+  }
+}

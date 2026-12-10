@@ -1,0 +1,56 @@
+{
+  "id": "b-tree-database-index",
+  "number": 10,
+  "title": "Answer a database query in 10 milliseconds instead of 10 seconds",
+  "family": "Databases",
+  "problem": "B+ tree (database index)",
+  "summary": "The structure that lets a database find a row among millions without scanning all.",
+  "difficulty": "Hard",
+  "points": 200,
+  "record": {
+    "holder": "Standard B+ trees of SQLite and PostgreSQL",
+    "value": "Baseline = SQLite B+ tree, query time measured at launch",
+    "unit": "GB/s",
+    "source_name": "SQLite, official site",
+    "source_url": "https://www.sqlite.org/"
+  },
+  "measurement_protocol": "Index a 64 MiB file of operations (inserts, point lookups, range counts) on one pinned core; correctness = byte-identical answers. Unit: GB/s (ops-file bytes / time).",
+  "statement": "The structure that lets a database find a row among millions without scanning all.",
+  "real_world_gain": "A SQL query answering in 10 ms instead of 10 s: that is a fluid app vs a laggy one.",
+  "verification": "The test database must return exactly the same query results, faster.",
+  "verification_tools": "SQLite with simplified TPC-H benchmark, hidden queries",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> ordered index ops: 'i <key> <value>' insert, 'g <key>' exact lookup (print value or MISSING), 'r <lo> <hi>' range count (print number of keys in [lo, hi]). Output one line per g/r op, in op order. Empty lines are ignored.",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "The structure that lets a database find a row among millions without scanning all. Protocole : TPC-H-like queries on a 100 GB SQLite DB (hidden queries); correctness = same results. Unit: seconds.",
+    "2_limite_actuelle": "Record actuel : Baseline = SQLite B+ tree, query time measured at launch - detenu par Standard B+ trees of SQLite and PostgreSQL (source : SQLite, official site, https://www.sqlite.org/).",
+    "3_impact": "A SQL query answering in 10 ms instead of 10 s: that is a fluid app vs a laggy one.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "mesure_programmee",
+  "baseline_note": "Pending calibration (decision of 2026-12-09, point 3): the reference oracle benchmark did not fit the 900 s submission cap and was killed at the old automatic ceiling. The problem is excluded from the automatic baseline job (scripts/measure_baselines.sh) and accepts no submission until calibrated. To reactivate: measure a reduced corpus whose baseline fits in 900 s offline, store it in benchmarks/baselines.json via scripts/import_baselines.py, then set this field back to \"mesure_programmee\" / remove it.",
+  "speed_protocol": {
+    "oracle": [
+      "/opt/ref/ref_oracle",
+      "{file}"
+    ],
+    "solution_argv": [
+      "{sol}",
+      "{file}"
+    ],
+    "benchmark_bytes": 67108864,
+    "corpus_seed": "a4b-official-corpus-v1",
+    "runs": 5,
+    "margin": 0.05,
+    "pattern": null
+  }
+}

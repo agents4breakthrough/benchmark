@@ -1,0 +1,57 @@
+{
+  "id": "x86-64-code-generation",
+  "number": 13,
+  "title": "Generate faster machine code for every C and Rust program",
+  "family": "Compilers",
+  "problem": "x86-64 code generation",
+  "summary": "Turn a human-written program into instructions the processor executes directly.",
+  "difficulty": "Hard",
+  "points": 200,
+  "record": {
+    "holder": "LLVM (open-source project)",
+    "value": "Baseline = LLVM (clang -O2), SPEC score measured at launch",
+    "unit": "GB/s",
+    "source_name": "LLVM, official site",
+    "source_url": "https://llvm.org/"
+  },
+  "measurement_protocol": "Compile a SPEC CPU 2017 subset with the submitted passes; correctness = same program output. Unit: speedup.",
+  "statement": "Turn a human-written program into instructions the processor executes directly.",
+  "real_world_gain": "All programs written in C, C++, Rust or Swift get faster with no code change.",
+  "verification": "Compiled program must produce exactly the same output and run faster on hidden benchmarks.",
+  "verification_tools": "SPEC CPU-like benchmarks, same-output check, Docker",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> the input is a container file of C source files (repeated records: u32le name_len | name | u64le src_len | src). Emit x86-64 machine/object code for EVERY source file (as `clang -O2 -c` would) and print NOTHING on success (exit 0). Throughput is measured as corpus bytes compiled per second.",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "numeric_tolerance": 1e-06,
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "Turn a human-written program into instructions the processor executes directly. Protocole : Compile a SPEC CPU 2017 subset with the submitted passes; correctness = same program output. Unit: speedup.",
+    "2_limite_actuelle": "Record actuel : Baseline = LLVM (clang -O2), SPEC score measured at launch - detenu par LLVM (open-source project) (source : LLVM, official site, https://llvm.org/).",
+    "3_impact": "All programs written in C, C++, Rust or Swift get faster with no code change.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "mesure_programmee",
+  "speed_protocol": {
+    "oracle": [
+      "python3",
+      "/opt/ref/ref_oracle.py",
+      "{file}"
+    ],
+    "solution_argv": [
+      "{sol}",
+      "{file}"
+    ],
+    "benchmark_bytes": 33554432,
+    "corpus_seed": "a4b-official-corpus-v1",
+    "runs": 5,
+    "margin": 0.05,
+    "pattern": null
+  }
+}

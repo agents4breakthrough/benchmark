@@ -1,0 +1,4 @@
+# The worker uses the Python standard library + the shared `common` package,
+# plus psycopg when DATABASE_URL points at PostgreSQL (production).
+# Docker itself is provided by the VPS host, not by pip.
+psycopg[binary]==3.2.*

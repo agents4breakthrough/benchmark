@@ -1,0 +1,40 @@
+{
+  "id": "4x4-matrix-multiplication",
+  "number": 1,
+  "title": "Invent a 4x4 matrix multiplication method in fewer than 48 multiplications",
+  "family": "Linear algebra",
+  "problem": "4x4 matrix multiplication",
+  "summary": "The general method for multiplying two 4x4 number arrays.",
+  "difficulty": "Hard",
+  "points": 200,
+  "record": {
+    "holder": "AlphaEvolve (Google DeepMind, 2025)",
+    "value": "48 multiplications (May 2025)",
+    "unit": "GB/s",
+    "source_name": "Google DeepMind, AlphaEvolve blog (official)",
+    "source_url": "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/"
+  },
+  "measurement_protocol": "Count scalar multiplications for 4x4 complex matrices; verify vs NumPy on 1000 random instances. Unit: multiplications.",
+  "statement": "The general method for multiplying two 4x4 number arrays.",
+  "real_world_gain": "Every AI, every 3D game does billions of these: a few percent faster saves millions.",
+  "verification": "Run the method, check the result, count multiplications.",
+  "verification_tools": "NumPy script + Docker + hyperfine",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> each input line has 2*4*4 floats = two 4x4 matrices A and B (row-major). Print the 4x4 product matrix A.B per line, row-major, space-separated, 6 decimals (tolerance 1e-6). Note: the sheet's real challenge is doing it in fewer scalar multiplications (e.g. Strassen); the MVP verifier benchmarks speed and checks correctness.",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "numeric_tolerance": 1e-06,
+  "category": "independant-materiel",
+  "pedagogy": {
+    "1_protocole": "The general method for multiplying two 4x4 number arrays. Protocole : Count scalar multiplications for 4x4 complex matrices; verify vs NumPy on 1000 random instances. Unit: multiplications.",
+    "2_limite_actuelle": "Record actuel : 48 multiplications (May 2025) - detenu par AlphaEvolve (Google DeepMind, 2025) (source : Google DeepMind, AlphaEvolve blog (official), https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/).",
+    "3_impact": "Every AI, every 3D game does billions of these: a few percent faster saves millions.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  }
+}

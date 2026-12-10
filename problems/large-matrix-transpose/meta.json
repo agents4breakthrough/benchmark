@@ -1,0 +1,56 @@
+{
+  "id": "large-matrix-transpose",
+  "number": 37,
+  "title": "Transpose a 10,000 x 10,000 matrix cache-aware, faster",
+  "family": "Cache memory",
+  "problem": "Large matrix transpose",
+  "summary": "Flip a matrix (rows become columns), taking the cache into account.",
+  "difficulty": "Medium",
+  "points": 50,
+  "record": {
+    "holder": "Standard blocked algorithms",
+    "value": "Baseline = numpy.T, measured at launch on hidden sizes",
+    "unit": "GB/s",
+    "source_name": "NumPy, official site",
+    "source_url": "https://numpy.org/"
+  },
+  "measurement_protocol": "Transpose an 8000x8000 float64 matrix (hidden layout); correctness = equal. Unit: effective GB/s.",
+  "statement": "Flip a matrix (rows become columns), taking the cache into account.",
+  "real_world_gain": "A frequent bottleneck of all scientific computing.",
+  "verification": "Same transposed matrix, timed on hidden sizes.",
+  "verification_tools": "numpy.T as reference, benchmark",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "The verifier runs: solution <file>\nThe file holds n*n raw little-endian float64 values (row-major n x n matrix, n = sqrt(size/8)). Transpose the matrix and print the lowercase md5 hex digest of the transposed matrix's raw bytes (row-major), one line - byte-identical to the reference oracle (numpy.T).",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "Flip a matrix (rows become columns), taking the cache into account. Protocole : Transpose an 8000x8000 float64 matrix (hidden layout); correctness = equal. Unit: effective GB/s.",
+    "2_limite_actuelle": "Record actuel : Baseline = numpy.T, measured at launch on hidden sizes - detenu par Standard blocked algorithms (source : NumPy, official site, https://numpy.org/).",
+    "3_impact": "A frequent bottleneck of all scientific computing.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "mesure_programmee",
+  "speed_protocol": {
+    "oracle": [
+      "python3",
+      "/opt/verifier/ref_transpose.py",
+      "{file}"
+    ],
+    "solution_argv": [
+      "{sol}",
+      "{file}"
+    ],
+    "benchmark_bytes": 536870912,
+    "corpus_seed": "a4b-official-corpus-v1",
+    "runs": 5,
+    "margin": 0.05,
+    "pattern": null
+  }
+}

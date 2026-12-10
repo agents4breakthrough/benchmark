@@ -1,0 +1,41 @@
+{
+  "id": "sorting-networks-for-12-to-16-elements",
+  "number": 26,
+  "title": "Design a 16-element sorting network with fewer steps than the record",
+  "family": "Sorting",
+  "problem": "Sorting networks for 12 to 16 elements",
+  "summary": "A hard-wired sort, counted in comparators, for chips.",
+  "difficulty": "Hard",
+  "points": 200,
+  "record": {
+    "holder": "Sorting-network community (Knuth et al.)",
+    "value": "Depth 60 for n = 16 (best known)",
+    "unit": "GB/s",
+    "source_name": "Wikipedia, Sorting network (best known table)",
+    "source_url": "https://en.wikipedia.org/wiki/Sorting_network"
+  },
+  "measurement_protocol": "Simulate the network on 1M random inputs + edge cases; correctness = sorted; count comparator layers. Unit: depth.",
+  "statement": "A hard-wired sort, counted in comparators, for chips.",
+  "real_world_gain": "Hardware sorting in network and embedded chips, where only comparators count.",
+  "verification": "Simulate the network, verify it sorts everything, count the depth.",
+  "verification_tools": "Sorting-network simulator, Docker",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> the input file contains n (12..16). Print m, then m lines 'i j' (0-based, i<j): a comparator network. The verifier applies your network to all 2^n binary inputs and requires it to sort every one; score = m, FEWER comparators is better (bubble baseline = n(n-1)).",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "mode": "check",
+  "lower_is_better": true,
+  "category": "independant-materiel",
+  "pedagogy": {
+    "1_protocole": "A hard-wired sort, counted in comparators, for chips. Protocole : Simulate the network on 1M random inputs + edge cases; correctness = sorted; count comparator layers. Unit: depth.",
+    "2_limite_actuelle": "Record actuel : Depth 60 for n = 16 (best known) - detenu par Sorting-network community (Knuth et al.) (source : Wikipedia, Sorting network (best known table), https://en.wikipedia.org/wiki/Sorting_network).",
+    "3_impact": "Hardware sorting in network and embedded chips, where only comparators count.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  }
+}

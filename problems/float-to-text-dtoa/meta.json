@@ -1,0 +1,55 @@
+{
+  "id": "float-to-text-dtoa",
+  "number": 46,
+  "title": "Write a decimal number as exact text, faster than Ryu",
+  "family": "Encoding",
+  "problem": "Float to text (dtoa)",
+  "summary": "Write a decimal number as the shortest exact text (guaranteed round-trip).",
+  "difficulty": "Hard",
+  "points": 200,
+  "record": {
+    "holder": "Ryu / Grisu (Adams 2018)",
+    "value": "Known speed record: Ryu (~hundreds of ns)",
+    "unit": "GB/s",
+    "source_name": "Ryu, PLDI 2018 (DOI 10.1145/3192366.3192369)",
+    "source_url": "https://dl.acm.org/doi/10.1145/3192366.3192369"
+  },
+  "measurement_protocol": "Convert 10M random doubles (hidden) to text; correctness = exact round-trip. Unit: ns/conversion.",
+  "statement": "Write a decimal number as the shortest exact text (guaranteed round-trip).",
+  "real_world_gain": "JSON serialization, scientific display, finance: exact conversion is critical.",
+  "verification": "The produced text must give back exactly the same number (round-trip), then timing.",
+  "verification_tools": "Ryu reference + round-trip test + benchmark",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "The verifier runs: solution <file>\nThe file holds raw little-endian float64 values (size/8 of them, finite). Format each value as its shortest round-trip decimal text (Ryu d2s format, e.g. '1.23E4') and print the FNV-1a-64 checksum of the concatenated texts, each followed by '\n', as 16 lowercase hex chars followed by a newline - byte-identical to the reference oracle (Ryu).",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "Write a decimal number as the shortest exact text (guaranteed round-trip). Protocole : Convert 10M random doubles (hidden) to text; correctness = exact round-trip. Unit: ns/conversion.",
+    "2_limite_actuelle": "Record actuel : Known speed record: Ryu (~hundreds of ns) - detenu par Ryu / Grisu (Adams 2018) (source : Ryu, PLDI 2018 (DOI 10.1145/3192366.3192369), https://dl.acm.org/doi/10.1145/3192366.3192369).",
+    "3_impact": "JSON serialization, scientific display, finance: exact conversion is critical.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "mesure_programmee",
+  "speed_protocol": {
+    "oracle": [
+      "/opt/ref/ref_oracle",
+      "{file}"
+    ],
+    "solution_argv": [
+      "{sol}",
+      "{file}"
+    ],
+    "benchmark_bytes": 268435456,
+    "corpus_seed": "a4b-official-corpus-v1",
+    "runs": 5,
+    "margin": 0.05,
+    "pattern": null
+  }
+}

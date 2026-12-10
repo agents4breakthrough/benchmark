@@ -1,0 +1,40 @@
+{
+  "id": "disjoint-sets-union-find",
+  "number": 49,
+  "title": "Union and find groups on 10 million nodes, faster",
+  "family": "Graphs",
+  "problem": "Disjoint sets (union-find)",
+  "summary": "Group elements and find their group, on giant graphs.",
+  "difficulty": "Medium",
+  "points": 50,
+  "record": {
+    "holder": "Union-find with path compression (Tarjan 1975)",
+    "value": "Near O(1) amortized (inverse Ackermann)",
+    "unit": "GB/s",
+    "source_name": "Wikipedia, Disjoint-set data structure",
+    "source_url": "https://en.wikipedia.org/wiki/Disjoint-set_data_structure"
+  },
+  "measurement_protocol": "10M union/find operations on a hidden graph; correctness = same components. Unit: ns/op.",
+  "statement": "Group elements and find their group, on giant graphs.",
+  "real_world_gain": "Cycle detection, connected components, image segmentation.",
+  "verification": "Same groupings as the reference, then timing.",
+  "verification_tools": "Union-find reference + benchmark + hidden graphs",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> ops over universe {0..U-1}: 'u a b' unions the sets of a and b, 'f a' prints the SMALLEST element of a's set (one per line). Exactly like the reference.",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "Group elements and find their group, on giant graphs. Protocole : 10M union/find operations on a hidden graph; correctness = same components. Unit: ns/op.",
+    "2_limite_actuelle": "Record actuel : Near O(1) amortized (inverse Ackermann) - detenu par Union-find with path compression (Tarjan 1975) (source : Wikipedia, Disjoint-set data structure, https://en.wikipedia.org/wiki/Disjoint-set_data_structure).",
+    "3_impact": "Cycle detection, connected components, image segmentation.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "source_manquante"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "string-search",
+  "number": 5,
+  "title": "Find a word in a 10 GB text in under a second",
+  "family": "Text search",
+  "problem": "Exact pattern search",
+  "summary": "Find every occurrence of a word or string in a huge text.",
+  "difficulty": "Easy",
+  "points": 10,
+  "record": {
+    "holder": "ripgrep, Boyer-Moore (1977)",
+    "value": "Baseline = ripgrep, speed measured at launch on hidden corpus",
+    "unit": "GB/s",
+    "source_name": "ripgrep (BurntSushi), official repo",
+    "source_url": "https://github.com/BurntSushi/ripgrep"
+  },
+  "measurement_protocol": "Search a 10 MB pattern in a 10 GB hidden corpus; correctness = same offsets as ripgrep. Unit: GB/s. (MVP sandbox uses a 32 MB corpus; the protocol scales to 10 GB on the production verifier.)",
+  "statement": "Write a program that finds every occurrence of an exact pattern in a large text file, faster than ripgrep, with exactly the same results.",
+  "real_world_gain": "Find a name in a million legal or medical documents in seconds.",
+  "verification": "Must find exactly the same occurrences as the reference, faster, on hidden texts.",
+  "verification_tools": "ripgrep as reference, hidden corpus, hyperfine",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "The verifier runs: solution <pattern> <corpus_file>\nYour program must print the byte offsets of ALL occurrences of <pattern> in <corpus_file>, one per line, in ascending order (same semantics as `rg -b -o -F -e <pattern> <file>`).",
+  "hidden_tests": "The corpus and the pattern are generated inside the sandbox from a per-submission random seed. The seed is stored server-side only and is never exposed.",
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "Find every occurrence of a word or string in a huge text. Protocole : Search a 10 MB pattern in a 10 GB hidden corpus; correctness = same offsets as ripgrep. Unit: GB/s.",
+    "2_limite_actuelle": "Record actuel : Baseline = ripgrep, speed measured at launch on hidden corpus - detenu par ripgrep, Boyer-Moore (1977) (source : ripgrep (BurntSushi), official repo, https://github.com/BurntSushi/ripgrep).",
+    "3_impact": "Find a name in a million legal or medical documents in seconds.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "mesure_programmee",
+  "reference_machine": "v1 (voir /reference-machine)",
+  "speed_protocol": {
+    "oracle": [
+      "rg",
+      "--no-messages",
+      "-b",
+      "-o",
+      "-F",
+      "-e",
+      "{pattern}",
+      "{file}"
+    ],
+    "solution_argv": [
+      "{sol}",
+      "{pattern}",
+      "{file}"
+    ],
+    "benchmark_bytes": 1073741824,
+    "corpus_seed": "a4b-official-corpus-v1",
+    "runs": 5,
+    "margin": 0.05,
+    "pattern": "A4B#BENCH#PATTERN"
+  }
+}

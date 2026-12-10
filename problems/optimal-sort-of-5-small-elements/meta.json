@@ -1,0 +1,39 @@
+{
+  "id": "optimal-sort-of-5-small-elements",
+  "number": 40,
+  "title": "Sort 5 elements in 7 comparisons, the absolute minimum",
+  "family": "Sorting",
+  "problem": "Optimal sort of 5 small elements",
+  "summary": "Sort 5 elements with the minimum number of comparisons.",
+  "difficulty": "Easy",
+  "points": 10,
+  "record": {
+    "holder": "Proven optimal (1960s)",
+    "value": "7 comparisons for n = 5 (optimal)",
+    "unit": "GB/s",
+    "source_name": "OEIS A036604 (minimal comparisons)",
+    "source_url": "https://oeis.org/A036604"
+  },
+  "measurement_protocol": "Count comparisons to sort 5 elements over all 120 input orders; correctness = sorted. Unit: comparisons (worst case).",
+  "statement": "Sort 5 elements with the minimum number of comparisons.",
+  "real_world_gain": "Sorting tiny lists is everywhere (networks, embedded): in hardware only comparisons count.",
+  "verification": "Run the algorithm, verify it sorts, count comparisons.",
+  "verification_tools": "Comparison simulator + Docker",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> each input line has 5 integers; print them sorted ascending, space-separated, one line per input line. Note: the real challenge is a sorting network with fewer comparators (best known for n=5 is 9); the MVP verifier benchmarks speed and checks correctness.",
+  "hidden_tests": "Input file generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "category": "independant-materiel",
+  "pedagogy": {
+    "1_protocole": "Sort 5 elements with the minimum number of comparisons. Protocole : Count comparisons to sort 5 elements over all 120 input orders; correctness = sorted. Unit: comparisons (worst case).",
+    "2_limite_actuelle": "Record actuel : 7 comparisons for n = 5 (optimal) - detenu par Proven optimal (1960s) (source : OEIS A036604 (minimal comparisons), https://oeis.org/A036604).",
+    "3_impact": "Sorting tiny lists is everywhere (networks, embedded): in hardware only comparisons count.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  }
+}

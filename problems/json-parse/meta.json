@@ -1,0 +1,56 @@
+{
+  "id": "json-parse",
+  "number": 7,
+  "title": "Read a 1 GB JSON file faster than simdjson",
+  "family": "Parsing",
+  "problem": "Fast JSON parsing",
+  "summary": "Read the data-exchange format used by web apps.",
+  "difficulty": "Easy",
+  "points": 10,
+  "record": {
+    "holder": "simdjson (Lemire, 2022)",
+    "value": "≈ 3 GB/s parsing throughput (announced)",
+    "unit": "GB/s",
+    "source_name": "simdjson, official repo",
+    "source_url": "https://github.com/simdjson/simdjson"
+  },
+  "measurement_protocol": "Parse 1 GB of hidden JSON files; correctness = identical output to simdjson. Unit: GB/s. (MVP sandbox uses a ~24 MB file; the protocol scales to 1 GB in production.)",
+  "statement": "Write a program that parses a JSON file and prints a canonical digest of the result, faster than simdjson, with exactly the same parsed content.",
+  "real_world_gain": "Web apps start faster and servers cost less.",
+  "verification": "Parse must match the reference exactly on hidden files, and be faster.",
+  "verification_tools": "simdjson and serde_json as references, hidden files, hyperfine",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "The verifier runs: solution <json_file>\nYour program must print the sha256 hex digest of the canonical JSON serialization of the parsed document: json.dumps(obj, sort_keys=True, separators=(\",\", \":\")) encoded as UTF-8. Only integers, strings, booleans and null appear in the hidden files.",
+  "hidden_tests": "The JSON file is generated inside the sandbox from a per-submission random seed. The seed is stored server-side only and is never exposed.",
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "Read the data-exchange format used by web apps. Protocole : Parse 1 GB of hidden JSON files; correctness = identical output to simdjson. Unit: GB/s.",
+    "2_limite_actuelle": "Record actuel : ≈ 3 GB/s parsing throughput (announced) - detenu par simdjson (Lemire, 2022) (source : simdjson, official repo, https://github.com/simdjson/simdjson).",
+    "3_impact": "Web apps start faster and servers cost less.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "mesure_programmee",
+  "reference_machine": "v1 (voir /reference-machine)",
+  "speed_protocol": {
+    "oracle": [
+      "python3",
+      "/opt/verifier/ref_parse.py",
+      "{file}"
+    ],
+    "solution_argv": [
+      "{sol}",
+      "{file}"
+    ],
+    "benchmark_bytes": 67108864,
+    "corpus_seed": "a4b-official-corpus-v1",
+    "runs": 5,
+    "margin": 0.05,
+    "pattern": null
+  }
+}

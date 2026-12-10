@@ -1,0 +1,55 @@
+{
+  "id": "dna-sequence-alignment",
+  "number": 17,
+  "title": "Align two genomes in minutes instead of hours",
+  "family": "Bioinformatics",
+  "problem": "DNA sequence alignment",
+  "summary": "Align two DNA sequences (billions of A, C, G, T letters) to find their similarities.",
+  "difficulty": "Hard",
+  "points": 200,
+  "record": {
+    "holder": "minimap2 (Heng Li, 2018)",
+    "value": "Baseline = minimap2, timed at launch on hidden FASTQ",
+    "unit": "GB/s",
+    "source_name": "minimap2 (lh3), official repo",
+    "source_url": "https://github.com/lh3/minimap2"
+  },
+  "measurement_protocol": "Align two hidden 100 Mbp FASTQ reads; correctness = same score/CIGAR as minimap2. Unit: seconds.",
+  "statement": "Align two DNA sequences (billions of A, C, G, T letters) to find their similarities.",
+  "real_world_gain": "DNA sequencing gets cheaper and faster: personalized medicine, genetic disease diagnosis, virus research.",
+  "verification": "Alignment must have the same score as the reference tool on hidden sequences, and be faster.",
+  "verification_tools": "minimap2 as reference, hidden FASTQ datasets, SAM score comparison",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "The verifier runs: solution <fastq_file>\nThe FASTQ file's FIRST record is the reference genome, all remaining records are the reads. Your program must produce the same alignment as the reference oracle - minimap2 run as `minimap2 -x sr -t 1 ref.fa reads.fq` (PAF on stdout) - and print the FNV-1a-64 checksum of the PAF output bytes as 16 lowercase hex chars followed by a newline (byte-identical to the oracle).",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "Align two DNA sequences (billions of A, C, G, T letters) to find their similarities. Protocole : Align two hidden 100 Mbp FASTQ reads; correctness = same score/CIGAR as minimap2. Unit: seconds.",
+    "2_limite_actuelle": "Record actuel : Baseline = minimap2, timed at launch on hidden FASTQ - detenu par minimap2 (Heng Li, 2018) (source : minimap2 (lh3), official repo, https://github.com/lh3/minimap2).",
+    "3_impact": "DNA sequencing gets cheaper and faster: personalized medicine, genetic disease diagnosis, virus research.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "mesure_programmee",
+  "speed_protocol": {
+    "oracle": [
+      "/opt/ref/ref_oracle",
+      "{file}"
+    ],
+    "solution_argv": [
+      "{sol}",
+      "{file}"
+    ],
+    "benchmark_bytes": 268435456,
+    "corpus_seed": "a4b-official-corpus-v1",
+    "runs": 5,
+    "margin": 0.05,
+    "pattern": null
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "priority-queue-heap",
+  "number": 48,
+  "title": "Extract the max from a queue 10 million times, faster",
+  "family": "Data structures",
+  "problem": "Priority queue (heap)",
+  "summary": "Insert and extract the maximum of a queue, millions of times.",
+  "difficulty": "Medium",
+  "points": 50,
+  "record": {
+    "holder": "Standard binary heap (std::priority_queue)",
+    "value": "Baseline measured at launch (ns per operation)",
+    "unit": "GB/s",
+    "source_name": "cppreference std::priority_queue",
+    "source_url": "https://en.cppreference.com/w/cpp/container/priority_queue"
+  },
+  "measurement_protocol": "10M push/pop-max operations on a heap (hidden ops); correctness = same sequence of maxima. Unit: ns/op.",
+  "statement": "Insert and extract the maximum of a queue, millions of times.",
+  "real_world_gain": "Task scheduling, queues, Dijkstra: the heap is everywhere.",
+  "verification": "Same operations, same results, then timing.",
+  "verification_tools": "Standard reference + benchmark + hidden op sets",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> ops: 'p <int>' pushes, 'o' pops the minimum and prints it (one per line). Exactly like the reference. Empty lines are ignored.",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "Insert and extract the maximum of a queue, millions of times. Protocole : 10M push/pop-max operations on a heap (hidden ops); correctness = same sequence of maxima. Unit: ns/op.",
+    "2_limite_actuelle": "Record actuel : Baseline measured at launch (ns per operation) - detenu par Standard binary heap (std::priority_queue) (source : cppreference std::priority_queue, https://en.cppreference.com/w/cpp/container/priority_queue).",
+    "3_impact": "Task scheduling, queues, Dijkstra: the heap is everywhere.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "mesure_programmee",
+  "speed_protocol": {
+    "oracle": [
+      "/opt/ref/ref_oracle",
+      "{file}"
+    ],
+    "solution_argv": [
+      "{sol}",
+      "{file}"
+    ],
+    "benchmark_bytes": 268435456,
+    "corpus_seed": "a4b-official-corpus-v1",
+    "runs": 5,
+    "margin": 0.05,
+    "pattern": null
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "sha-256-hashing",
+  "number": 34,
+  "title": "Hash a file with SHA-256 faster than the hardware implementation",
+  "family": "Cryptography",
+  "problem": "SHA-256 hashing",
+  "summary": "Cryptographic fingerprint of a file, used by blockchain and signatures.",
+  "difficulty": "Hard",
+  "points": 200,
+  "record": {
+    "holder": "Intel SHA-NI hardware extensions",
+    "value": "Baseline = SHA-256 with SHA-NI (OpenSSL), throughput measured at launch",
+    "unit": "GB/s",
+    "source_name": "OpenSSL, official site",
+    "source_url": "https://www.openssl.org/"
+  },
+  "measurement_protocol": "SHA-256 over 10 GB (hidden); correctness vs hashlib. Unit: GB/s. Speed only; security analysis out of scope.",
+  "statement": "Cryptographic fingerprint of a file, used by blockchain and signatures.",
+  "real_world_gain": "Blockchain, certificates, integrity: at the heart of digital trust.",
+  "verification": "Same digest as the reference, then timing.",
+  "verification_tools": "hashlib as reference, benchmark",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> print the SHA-256 of the file's raw bytes as 64 lowercase hex digits + newline, exactly like the reference.",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "Cryptographic fingerprint of a file, used by blockchain and signatures. Protocole : SHA-256 over 10 GB (hidden); correctness vs hashlib. Unit: GB/s. Speed only; security analysis out of scope.",
+    "2_limite_actuelle": "Record actuel : Baseline = SHA-256 with SHA-NI (OpenSSL), throughput measured at launch - detenu par Intel SHA-NI hardware extensions (source : OpenSSL, official site, https://www.openssl.org/).",
+    "3_impact": "Blockchain, certificates, integrity: at the heart of digital trust.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "mesure_programmee",
+  "reference_machine": "v1 (voir /reference-machine)",
+  "speed_protocol": {
+    "oracle": [
+      "/opt/ref/ref_oracle",
+      "{file}"
+    ],
+    "solution_argv": [
+      "{sol}",
+      "{file}"
+    ],
+    "benchmark_bytes": 1073741824,
+    "corpus_seed": "a4b-official-corpus-v1",
+    "runs": 5,
+    "margin": 0.05,
+    "pattern": null
+  }
+}

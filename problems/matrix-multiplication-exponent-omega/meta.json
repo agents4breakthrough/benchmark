@@ -1,0 +1,41 @@
+{
+  "id": "matrix-multiplication-exponent-omega",
+  "number": 24,
+  "title": "Push the matrix multiplication exponent ω below 2.371177",
+  "family": "Linear algebra",
+  "problem": "Matrix multiplication exponent (omega)",
+  "summary": "The theoretical complexity of multiplying very large matrices, written ω.",
+  "difficulty": "Very hard",
+  "points": 1000,
+  "record": {
+    "holder": "Record of August 2026",
+    "value": "ω = 2.371177 (17 Aug 2026)",
+    "unit": "GB/s",
+    "source_name": "Dupont, Eisenberger et al., arXiv 2608.16884 (17 Aug 2026)",
+    "source_url": "https://arxiv.org/abs/2608.16884"
+  },
+  "measurement_protocol": "Formal proof of the method + benchmark on 2^k sizes. Unit: ω exponent.",
+  "statement": "The theoretical complexity of multiplying very large matrices, written ω.",
+  "real_world_gain": "All massive scientific computing benefits in the long run.",
+  "verification": "Formal proof plus execution verification.",
+  "verification_tools": "Lean or Coq for the proof, execution script, Docker",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> the input file contains n (2, 3 or 4). Print r, then r triples of n x n matrices (a, b, c) per line of n*n numbers: a bilinear algorithm of rank r for n x n matrix multiplication (tensor identity checked, atol 1e-6). Score = r, FEWER is better (naive = n^3). A smaller r for larger n pushes the exponent omega down.",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "mode": "check",
+  "lower_is_better": true,
+  "category": "independant-materiel",
+  "pedagogy": {
+    "1_protocole": "The theoretical complexity of multiplying very large matrices, written ω. Protocole : Formal proof of the method + benchmark on 2^k sizes. Unit: ω exponent.",
+    "2_limite_actuelle": "Record actuel : ω = 2.371177 (17 Aug 2026) - detenu par Record of August 2026 (source : Dupont, Eisenberger et al., arXiv 2608.16884 (17 Aug 2026), https://arxiv.org/abs/2608.16884).",
+    "3_impact": "All massive scientific computing benefits in the long run.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  }
+}

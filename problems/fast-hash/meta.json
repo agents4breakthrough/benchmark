@@ -1,0 +1,55 @@
+{
+  "id": "fast-hash",
+  "number": 8,
+  "title": "Fingerprint files twice as fast",
+  "family": "Hashing",
+  "problem": "Fast non-cryptographic hash",
+  "summary": "Compute a short, fast fingerprint of data to index it in a table.",
+  "difficulty": "Easy",
+  "points": 10,
+  "record": {
+    "holder": "xxHash3, wyhash",
+    "value": "≈ 30 GB/s (XXH3, single thread, recent CPU)",
+    "unit": "GB/s",
+    "source_name": "xxHash, official repo",
+    "source_url": "https://github.com/Cyan4973/xxHash"
+  },
+  "measurement_protocol": "Hash 10 GB of hidden data; correctness = identical digest to XXH3. Unit: GB/s. (MVP sandbox uses a 32 MB file; the protocol scales to 10 GB in production.)",
+  "statement": "Write a program that computes the XXH3-64 hash of a file, faster than the reference xxHash implementation, with exactly the same digest.",
+  "real_world_gain": "Hash tables, caches, indexing large databases get faster.",
+  "verification": "Digest must match the reference for every test input, deterministically, and be faster.",
+  "verification_tools": "Test vectors, reference hash table, criterion.rs or hyperfine",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "The verifier runs: solution <file>\nYour program must print the XXH3-64 hex digest (lowercase, 16 chars) of the file's raw bytes, e.g. identical to xxhash.xxh3_64_hexdigest(data).",
+  "hidden_tests": "The input file is generated inside the sandbox from a per-submission random seed. The seed is stored server-side only and is never exposed.",
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "Compute a short, fast fingerprint of data to index it in a table. Protocole : Hash 10 GB of hidden data; correctness = identical digest to XXH3. Unit: GB/s.",
+    "2_limite_actuelle": "Record actuel : ≈ 30 GB/s (XXH3, single thread, recent CPU) - detenu par xxHash3, wyhash (source : xxHash, official repo, https://github.com/Cyan4973/xxHash).",
+    "3_impact": "Hash tables, caches, indexing large databases get faster.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "mesure_programmee",
+  "reference_machine": "v1 (voir /reference-machine)",
+  "speed_protocol": {
+    "oracle": [
+      "/opt/ref/ref_oracle",
+      "{file}"
+    ],
+    "solution_argv": [
+      "{sol}",
+      "{file}"
+    ],
+    "benchmark_bytes": 1073741824,
+    "corpus_seed": "a4b-official-corpus-v1",
+    "runs": 5,
+    "margin": 0.05,
+    "pattern": null
+  }
+}

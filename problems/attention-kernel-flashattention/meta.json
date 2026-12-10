@@ -1,0 +1,43 @@
+{
+  "id": "attention-kernel-flashattention",
+  "number": 14,
+  "title": "Run an AI's attention mechanism cheaper on GPU",
+  "family": "AI on GPU",
+  "problem": "Attention kernel (FlashAttention)",
+  "summary": "The computation that lets an AI decide which words in a sentence matter.",
+  "difficulty": "Medium",
+  "points": 50,
+  "record": {
+    "holder": "FlashAttention-3 (Dao et al., 2024)",
+    "value": "≈ 225 TFLOPS fp16 (A100 SXM, per the paper)",
+    "unit": "GB/s",
+    "source_name": "Dao et al., FlashAttention-2 paper (arXiv 2307.08691)",
+    "source_url": "https://arxiv.org/abs/2307.08691"
+  },
+  "measurement_protocol": "Attention forward, seq 4096, batch 8, fp16, on fixed T4 GPU; correctness vs PyTorch (atol 1e-3). Unit: seconds.",
+  "statement": "The computation that lets an AI decide which words in a sentence matter.",
+  "real_world_gain": "Running a chatbot-like model costs less GPU time: cheaper and greener AI.",
+  "verification": "Same numeric output as the reference (small tolerance), timed on the same GPU for everyone.",
+  "verification_tools": "PyTorch benchmark on fixed cloud GPU",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> first line 'N D', then Q, K, V matrices (N lines of D floats each). Print softmax(Q.K^T/sqrt(D))... MVP uses unsealed scores: softmax(Q.K^T).V as one line of N*D floats, 6 decimals (tolerance 1e-4). MVP note: benchmarks a CPU implementation; the GPU track is on the roadmap.",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "numeric_tolerance": 0.0001,
+  "category": "gpu",
+  "pedagogy": {
+    "1_protocole": "The computation that lets an AI decide which words in a sentence matter. Protocole : Attention forward, seq 4096, batch 8, fp16, on fixed T4 GPU; correctness vs PyTorch (atol 1e-3). Unit: seconds.",
+    "2_limite_actuelle": "Record actuel : ≈ 225 TFLOPS fp16 (A100 SXM, per the paper) - detenu par FlashAttention-3 (Dao et al., 2024) (source : Dao et al., FlashAttention-2 paper (arXiv 2307.08691), https://arxiv.org/abs/2307.08691).",
+    "3_impact": "Running a chatbot-like model costs less GPU time: cheaper and greener AI.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "closed": true,
+  "closed_reason": "No GPU on the Reference Machine: a GPU kernel cannot be executed or timed on A4B's standardized hardware, so submissions cannot be verified. Closed to submissions.",
+  "baseline_status": "probleme-ferme"
+}

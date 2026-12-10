@@ -1,0 +1,55 @@
+{
+  "id": "utf-8-validation",
+  "number": 50,
+  "title": "Validate 10 GB of UTF-8 in one second",
+  "family": "Encoding",
+  "problem": "UTF-8 validation",
+  "summary": "Check that a text file is valid UTF-8.",
+  "difficulty": "Easy",
+  "points": 10,
+  "record": {
+    "holder": "simdutf8 (Lemire, 2023)",
+    "value": "≈ 10 GB/s (bytes/s) — chiffre annoncé sur le dépôt officiel, PAS encore mesuré par la plateforme",
+    "unit": "GB/s",
+    "source_name": "simdutf, official repo",
+    "source_url": "https://github.com/simdutf/simdutf"
+  },
+  "measurement_protocol": "Validate the official hidden corpus (10 GB of valid UTF-8); correctness = same verdict as simdutf. Unit: GB/s.",
+  "statement": "Check that a text file is valid UTF-8.",
+  "real_world_gain": "Every API receives text to validate: UTF-8 validation is a universal bottleneck.",
+  "verification": "Same valid/invalid verdict as simdutf (compiled in the verifier image) on hidden seeded files, then throughput measured on the Reference Machine.",
+  "verification_tools": "simdutf (reference officielle, clonée épinglée v9.5.1 dans l'image) + Docker",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "The verifier runs: solution <file>\nYour program must print exactly `valid` or `invalid` depending on whether the file is well-formed UTF-8.",
+  "hidden_tests": "Correctness tests are generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed). The official speed corpus is fixed (seed a4b-official-corpus-v1) so everyone is measured on the same data.",
+  "category": "vitesse",
+  "baseline_status": "mesure_programmee",
+  "reference_machine": "v1 (voir /reference-machine)",
+  "speed_protocol": {
+    "oracle": [
+      "/opt/ref/ref_check",
+      "{file}"
+    ],
+    "solution_argv": [
+      "{sol}",
+      "{file}"
+    ],
+    "benchmark_bytes": 3221225472,
+    "corpus_seed": "a4b-official-corpus-v1",
+    "runs": 5,
+    "margin": 0.05,
+    "pattern": null
+  },
+  "pedagogy": {
+    "1_protocole": "Check that a text file is valid UTF-8. Protocole : Validate 10 GB of hidden UTF-8; correctness = same verdict as simdutf8. Unit: GB/s.",
+    "2_limite_actuelle": "Record actuel : ≈ 10 GB/s (bytes/s) - detenu par simdutf8 (Lemire, 2023) (source : simdutf, official repo, https://github.com/simdutf/simdutf).",
+    "3_impact": "Every API receives text to validate: UTF-8 validation is a universal bottleneck.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  }
+}

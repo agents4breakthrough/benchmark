@@ -1,0 +1,40 @@
+{
+  "id": "maximum-cap-set",
+  "number": 20,
+  "title": "Find the largest set of points with no three in a line",
+  "family": "Combinatorics",
+  "problem": "Maximum cap set",
+  "summary": "Find the largest set of grid points containing no three in a line.",
+  "difficulty": "Hard",
+  "points": 200,
+  "record": {
+    "holder": "FunSearch (DeepMind, 2023) then AlphaEvolve (2025)",
+    "value": "Largest known cap set in dimension n = 8 (Dec 2023)",
+    "unit": "GB/s",
+    "source_name": "Romera-Paredes et al., Nature 2023 (FunSearch), PMC",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10794145/"
+  },
+  "measurement_protocol": "Run the submitted construction; verify no 3-term arithmetic progression in (Z/3)^n. Unit: set size.",
+  "statement": "Find the largest set of grid points containing no three in a line.",
+  "real_world_gain": "Progress in pure mathematics, with applications in error-correcting codes and theory.",
+  "verification": "Run the generator program and a verifier that the forbidden pattern is absent. Size = score.",
+  "verification_tools": "SAT solver or enumeration verifier, executable certificate in Docker",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> the input file contains n. Print k, then k lines of n integers in {0,1,2}: a cap set in F_3^n (no three vectors, not all equal, sum to 0 mod 3 coordinate-wise). The verifier checks the cap property; score = k (higher is better).",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "mode": "check",
+  "category": "independant-materiel",
+  "pedagogy": {
+    "1_protocole": "Find the largest set of grid points containing no three in a line. Protocole : Run the submitted construction; verify no 3-term arithmetic progression in (Z/3)^n. Unit: set size.",
+    "2_limite_actuelle": "Record actuel : Largest known cap set in dimension n = 8 (Dec 2023) - detenu par FunSearch (DeepMind, 2023) then AlphaEvolve (2025) (source : Romera-Paredes et al., Nature 2023 (FunSearch), PMC, https://pmc.ncbi.nlm.nih.gov/articles/PMC10794145/).",
+    "3_impact": "Progress in pure mathematics, with applications in error-correcting codes and theory.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  }
+}

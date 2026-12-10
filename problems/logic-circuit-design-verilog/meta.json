@@ -1,0 +1,39 @@
+{
+  "id": "logic-circuit-design-verilog",
+  "number": 18,
+  "title": "Design a smaller chip circuit, proven equivalent to the original",
+  "family": "Circuits",
+  "problem": "Logic circuit design (Verilog)",
+  "summary": "Describe a chip circuit at the logic-gate level, the basic bricks of a processor.",
+  "difficulty": "Very hard",
+  "points": 1000,
+  "record": {
+    "holder": "AlphaEvolve applied to Google TPU circuits (2025)",
+    "value": "Baseline = yosys synthesis, circuit size measured at launch",
+    "unit": "GB/s",
+    "source_name": "Yosys, official repo",
+    "source_url": "https://github.com/YosysHQ/yosys"
+  },
+  "measurement_protocol": "Synthesize the submitted Verilog with yosys; formal equivalence check vs reference; simulation. Unit: gate count.",
+  "statement": "Describe a chip circuit at the logic-gate level, the basic bricks of a processor.",
+  "real_world_gain": "Cheaper, less power-hungry chips in phones and data centers.",
+  "verification": "The proposed circuit must be formally proven equivalent to the original, then simulated: it must be smaller.",
+  "verification_tools": "yosys (open source), SymbiYosys for formal equivalence, Verilog simulator",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> netlist: first line 'I O G' (#inputs #outputs #gates); then I lines 'in <name>', O lines 'out <name>', G lines 'gate <TYPE> <out> <in1> [<in2>]' with TYPE in AND/OR/XOR/NAND/NOR/NOT (gates are in topological order), then 'vals v1 ... vI' input assignment. Print the values (0/1, space-separated) of the out pins. MVP note: the sheet's target is Verilog synthesis; the MVP verifier checks circuit evaluation semantics and speed.",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "category": "independant-materiel",
+  "pedagogy": {
+    "1_protocole": "Describe a chip circuit at the logic-gate level, the basic bricks of a processor. Protocole : Synthesize the submitted Verilog with yosys; formal equivalence check vs reference; simulation. Unit: gate count.",
+    "2_limite_actuelle": "Record actuel : Baseline = yosys synthesis, circuit size measured at launch - detenu par AlphaEvolve applied to Google TPU circuits (2025) (source : Yosys, official repo, https://github.com/YosysHQ/yosys).",
+    "3_impact": "Cheaper, less power-hungry chips in phones and data centers.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  }
+}

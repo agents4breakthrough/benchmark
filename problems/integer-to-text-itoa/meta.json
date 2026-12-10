@@ -1,0 +1,55 @@
+{
+  "id": "integer-to-text-itoa",
+  "number": 45,
+  "title": "Convert a number to text 100 times faster",
+  "family": "Encoding",
+  "problem": "Integer to text (itoa)",
+  "summary": "Write a number in decimal, as fast as possible.",
+  "difficulty": "Easy",
+  "points": 10,
+  "record": {
+    "holder": "std::to_chars / standard itoa",
+    "value": "Baseline measured at launch (ns per conversion)",
+    "unit": "GB/s",
+    "source_name": "cppreference std::to_chars",
+    "source_url": "https://en.cppreference.com/w/cpp/utility/to_chars"
+  },
+  "measurement_protocol": "Convert 100M random uint64 (hidden) to text; correctness = identical strings. Unit: ns/conversion.",
+  "statement": "Write a number in decimal, as fast as possible.",
+  "real_world_gain": "Logs, APIs, databases: everyone converts numbers to text constantly.",
+  "verification": "Same text produced, then timing on hidden integers.",
+  "verification_tools": "Standard reference + hyperfine",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "The verifier runs: solution <file>\nThe file holds raw little-endian uint64 values (size/8 of them). Convert each value to its shortest decimal text (std::to_chars semantics) and print the FNV-1a-64 checksum of the concatenated texts, each followed by '\n', as 16 lowercase hex chars followed by a newline - byte-identical to the reference oracle (std::to_chars, libstdc++).",
+  "hidden_tests": "Input file generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "Write a number in decimal, as fast as possible. Protocole : Convert 100M random uint64 (hidden) to text; correctness = identical strings. Unit: ns/conversion.",
+    "2_limite_actuelle": "Record actuel : Baseline measured at launch (ns per conversion) - detenu par std::to_chars / standard itoa (source : cppreference std::to_chars, https://en.cppreference.com/w/cpp/utility/to_chars).",
+    "3_impact": "Logs, APIs, databases: everyone converts numbers to text constantly.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "mesure_programmee",
+  "speed_protocol": {
+    "oracle": [
+      "/opt/ref/ref_oracle",
+      "{file}"
+    ],
+    "solution_argv": [
+      "{sol}",
+      "{file}"
+    ],
+    "benchmark_bytes": 268435456,
+    "corpus_seed": "a4b-official-corpus-v1",
+    "runs": 5,
+    "margin": 0.05,
+    "pattern": null
+  }
+}

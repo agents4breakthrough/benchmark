@@ -1,0 +1,58 @@
+{
+  "id": "regular-expression-search",
+  "number": 6,
+  "title": "Spot all emails in a giant text faster than RE2",
+  "family": "Text search",
+  "problem": "Regular expression search",
+  "summary": "Find complex patterns, e.g. all emails or phone numbers in a text.",
+  "difficulty": "Easy",
+  "points": 10,
+  "record": {
+    "holder": "RE2 (Google), Rust regex crate",
+    "value": "Baseline = RE2, speed measured at launch on hidden corpus",
+    "unit": "GB/s",
+    "source_name": "RE2 (Google), official repo",
+    "source_url": "https://github.com/google/re2"
+  },
+  "measurement_protocol": "Search a regex in the same corpus; correctness = same matches as RE2. Unit: GB/s.",
+  "statement": "Find complex patterns, e.g. all emails or phone numbers in a text.",
+  "real_world_gain": "Extracting data from logs or web pages at scale.",
+  "verification": "Same results as RE2 on a hidden corpus, and faster.",
+  "verification_tools": "RE2 as reference, hidden corpus, hyperfine",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "The verifier runs: solution <pattern> <corpus_file>\nYour program must print the byte offset of the START of every regex match in <corpus_file>, one per line, ascending (same semantics as `rg -b -o -e <pattern>`, non-overlapping). The corpus is pure ASCII, so byte offsets == character offsets.",
+  "hidden_tests": "Test data is generated inside the sandbox from a per-submission random seed. The seed is stored server-side only and is never exposed.",
+  "mvp_reference_note": "MVP reference is Python's stdlib `re` (the sheet's RE2 / Rust regex crate is the production target; install libre2 + pyre2 in the image later).",
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "Find complex patterns, e.g. all emails or phone numbers in a text. Protocole : Search a regex in the same corpus; correctness = same matches as RE2. Unit: GB/s.",
+    "2_limite_actuelle": "Record actuel : Baseline = RE2, speed measured at launch on hidden corpus - detenu par RE2 (Google), Rust regex crate (source : RE2 (Google), official repo, https://github.com/google/re2).",
+    "3_impact": "Extracting data from logs or web pages at scale.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "mesure_programmee",
+  "reference_machine": "v1 (voir /reference-machine)",
+  "speed_protocol": {
+    "oracle": [
+      "/opt/ref/ref_oracle",
+      "{pattern}",
+      "{file}"
+    ],
+    "solution_argv": [
+      "{sol}",
+      "{pattern}",
+      "{file}"
+    ],
+    "benchmark_bytes": 1073741824,
+    "corpus_seed": "a4b-official-corpus-v1",
+    "runs": 5,
+    "margin": 0.05,
+    "pattern": "[0-9]+a4b"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "fast-fourier-transform-fft-of-2-k-points",
+  "number": 25,
+  "title": "Compute the Fourier transform of a million points faster",
+  "family": "Signal processing",
+  "problem": "Fast Fourier transform (FFT) of 2^k points",
+  "summary": "Decompose a signal into frequencies, used everywhere.",
+  "difficulty": "Medium",
+  "points": 50,
+  "record": {
+    "holder": "pocketfft, FFTW",
+    "value": "Baseline = FFTW / pocketfft, timed at launch",
+    "unit": "GB/s",
+    "source_name": "FFTW, official benchmarks",
+    "source_url": "https://www.fftw.org/speed/"
+  },
+  "measurement_protocol": "FFT of 2^22 random complex128 (hidden seed); correctness vs numpy.fft (atol 1e-9). Unit: seconds.",
+  "statement": "Decompose a signal into frequencies, used everywhere.",
+  "real_world_gain": "Audio, image, 5G, radar, finance: every signal goes through the FFT.",
+  "verification": "Same numeric result within tolerance, then timing.",
+  "verification_tools": "numpy.fft as reference, benchmark, Docker",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "The verifier runs: solution <file>\nThe file holds n = size/16 interleaved (re, im) float64 pairs (raw little-endian) = n complex points. Compute the forward, unnormalized DFT (FFTW_FORWARD sign convention) of the n complex points and print one line: '<sum|X_k|^2> <max|X_k|^2>' with %.6g formatting, space-separated, newline-terminated - byte-identical to the reference oracle (FFTW).",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "numeric_tolerance": 0.0001,
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "Decompose a signal into frequencies, used everywhere. Protocole : FFT of 2^22 random complex128 (hidden seed); correctness vs numpy.fft (atol 1e-9). Unit: seconds.",
+    "2_limite_actuelle": "Record actuel : Baseline = FFTW / pocketfft, timed at launch - detenu par pocketfft, FFTW (source : FFTW, official benchmarks, https://www.fftw.org/speed/).",
+    "3_impact": "Audio, image, 5G, radar, finance: every signal goes through the FFT.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "mesure_programmee",
+  "speed_protocol": {
+    "oracle": [
+      "/opt/ref/ref_oracle",
+      "{file}"
+    ],
+    "solution_argv": [
+      "{sol}",
+      "{file}"
+    ],
+    "benchmark_bytes": 268435456,
+    "corpus_seed": "a4b-official-corpus-v1",
+    "runs": 5,
+    "margin": 0.05,
+    "pattern": null
+  }
+}

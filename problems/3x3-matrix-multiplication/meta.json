@@ -1,0 +1,40 @@
+{
+  "id": "3x3-matrix-multiplication",
+  "number": 39,
+  "title": "A 3x3 method in 23 multiplications, automatically verified",
+  "family": "Linear algebra",
+  "problem": "3x3 matrix multiplication",
+  "summary": "Multiply two 3x3 arrays with as few multiplications as possible.",
+  "difficulty": "Medium",
+  "points": 50,
+  "record": {
+    "holder": "Laderman (1976)",
+    "value": "23 multiplications",
+    "unit": "GB/s",
+    "source_name": "Laderman, Bull. AMS 1976 (Project Euclid)",
+    "source_url": "https://projecteuclid.org/journals/bulletin-of-the-american-mathematical-society/volume-82/issue-1/A-noncommutative-algorithm-for-multiplying-3-times-3-matrices-using/bams/1183537626.full"
+  },
+  "measurement_protocol": "Same as row 38, for 3x3 matrices. Unit: multiplications.",
+  "statement": "Multiply two 3x3 arrays with as few multiplications as possible.",
+  "real_world_gain": "One notch above naive (27): the reference method for small blocks.",
+  "verification": "Run, verify, count.",
+  "verification_tools": "NumPy script + Docker + hyperfine",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> each input line has 2*3*3 floats = two 3x3 matrices A and B (row-major). Print the 3x3 product matrix A.B per line, row-major, space-separated, 6 decimals (tolerance 1e-6). Note: the sheet's real challenge is doing it in fewer scalar multiplications (e.g. Strassen); the MVP verifier benchmarks speed and checks correctness.",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "numeric_tolerance": 1e-06,
+  "category": "independant-materiel",
+  "pedagogy": {
+    "1_protocole": "Multiply two 3x3 arrays with as few multiplications as possible. Protocole : Same as row 38, for 3x3 matrices. Unit: multiplications.",
+    "2_limite_actuelle": "Record actuel : 23 multiplications - detenu par Laderman (1976) (source : Laderman, Bull. AMS 1976 (Project Euclid), https://projecteuclid.org/journals/bulletin-of-the-american-mathematical-society/volume-82/issue-1/A-noncommutative-algorithm-for-multiplying-3-times-3-matrices-using/bams/1183537626.full).",
+    "3_impact": "One notch above naive (27): the reference method for small blocks.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  }
+}

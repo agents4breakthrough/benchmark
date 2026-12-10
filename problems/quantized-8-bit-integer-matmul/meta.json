@@ -1,0 +1,42 @@
+{
+  "id": "quantized-8-bit-integer-matmul",
+  "number": 36,
+  "title": "Multiply 8-bit integer matrices faster (AI on phones)",
+  "family": "AI on GPU",
+  "problem": "Quantized 8-bit integer matmul",
+  "summary": "The computation of on-device AI on phones, without a graphics card.",
+  "difficulty": "Medium",
+  "points": 50,
+  "record": {
+    "holder": "cutlass and ggml kernels",
+    "value": "Baseline = ggml / cutlass int8 kernels, measured at launch",
+    "unit": "GB/s",
+    "source_name": "ggml, official repo",
+    "source_url": "https://github.com/ggml-org/ggml"
+  },
+  "measurement_protocol": "int8 matmul 2048^3 on AVX-512 VM; correctness vs numpy int8 reference. Unit: seconds.",
+  "statement": "The computation of on-device AI on phones, without a graphics card.",
+  "real_world_gain": "Run an AI on a phone or connected object.",
+  "verification": "Same result as the int8 reference, then timing.",
+  "verification_tools": "Custom benchmark, numpy int8 reference",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> first line n, then two n x n int8 matrices A and B (n lines of n ints in [-128,127] each, row-major). Print the integer product A.B: n lines of n space-separated ints. Exact match required.",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "category": "gpu",
+  "pedagogy": {
+    "1_protocole": "The computation of on-device AI on phones, without a graphics card. Protocole : int8 matmul 2048^3 on AVX-512 VM; correctness vs numpy int8 reference. Unit: seconds.",
+    "2_limite_actuelle": "Record actuel : Baseline = ggml / cutlass int8 kernels, measured at launch - detenu par cutlass and ggml kernels (source : ggml, official repo, https://github.com/ggml-org/ggml).",
+    "3_impact": "Run an AI on a phone or connected object.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "closed": true,
+  "closed_reason": "No GPU on the Reference Machine: a GPU kernel cannot be executed or timed on A4B's standardized hardware, so submissions cannot be verified. Closed to submissions.",
+  "baseline_status": "probleme-ferme"
+}

@@ -1,0 +1,58 @@
+{
+  "id": "memory-copy-memcpy",
+  "number": 47,
+  "title": "Copy 100 gigabytes of memory per second",
+  "family": "Memory",
+  "problem": "Memory copy (memcpy)",
+  "summary": "Copy a memory block from one place to another.",
+  "difficulty": "Medium",
+  "points": 50,
+  "record": {
+    "holder": "AVX-512 optimized memcpy (glibc)",
+    "value": "≈ 100 GB/s (bytes/s, AVX-512)",
+    "unit": "GB/s",
+    "source_name": "Agner Fog, optimization manuals",
+    "source_url": "https://www.agner.org/optimize/"
+  },
+  "measurement_protocol": "Copy a 64 GB buffer; correctness = memcmp equal. Unit: GB/s.",
+  "statement": "Copy a memory block from one place to another.",
+  "real_world_gain": "All data copying goes through this: databases, network, video.",
+  "verification": "The copy must be bit-identical, then throughput measured.",
+  "verification_tools": "memcpy reference + benchmark + Docker",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> copy the file's raw bytes to stdout (binary), byte-for-byte identical to the input.",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "Copy a memory block from one place to another. Protocole : Copy a 64 GB buffer; correctness = memcmp equal. Unit: GB/s.",
+    "2_limite_actuelle": "Record actuel : ≈ 100 GB/s (bytes/s, AVX-512) - detenu par AVX-512 optimized memcpy (glibc) (source : Agner Fog, optimization manuals, https://www.agner.org/optimize/).",
+    "3_impact": "All data copying goes through this: databases, network, video.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "mesure_programmee",
+  "reference_machine": "v1 (voir /reference-machine)",
+  "speed_protocol": {
+    "oracle": [
+      "/opt/ref/ref_oracle",
+      "{file}"
+    ],
+    "solution_argv": [
+      "{sol}",
+      "{file}"
+    ],
+    "benchmark_bytes": 1073741824,
+    "corpus_seed": "a4b-official-corpus-v1",
+    "runs": 5,
+    "margin": 0.05,
+    "pattern": null,
+    "timing_capture": false,
+    "timing_sink": "/dev/shm/a4b_sink.bin"
+  }
+}

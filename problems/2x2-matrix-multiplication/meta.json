@@ -1,0 +1,40 @@
+{
+  "id": "2x2-matrix-multiplication",
+  "number": 38,
+  "title": "Reproduce Strassen's method: 2x2 in 7 multiplications",
+  "family": "Linear algebra",
+  "problem": "2x2 matrix multiplication",
+  "summary": "Multiply two 2x2 arrays with as few multiplications as possible.",
+  "difficulty": "Easy",
+  "points": 10,
+  "record": {
+    "holder": "Strassen (1969)",
+    "value": "7 multiplications (proven optimal)",
+    "unit": "GB/s",
+    "source_name": "Strassen 1969, founding paper (Wikipedia)",
+    "source_url": "https://en.wikipedia.org/wiki/Strassen_algorithm"
+  },
+  "measurement_protocol": "Count multiplications for 2x2; verify vs NumPy on 1000 instances. Unit: multiplications.",
+  "statement": "Multiply two 2x2 arrays with as few multiplications as possible.",
+  "real_world_gain": "The basis of all fast methods: understand and reproduce Strassen.",
+  "verification": "Run the method, verify the result, count multiplications.",
+  "verification_tools": "NumPy script + Docker + hyperfine",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> each input line has 8 floats = two 2x2 matrices [[a,b],[c,d]] and [[e,f],[g,h]]; print the 4 entries of the product matrix per line, space-separated, 6 decimals (tolerance 1e-6). Note: the real challenge is beating 8 scalar multiplications (Strassen = 7); the MVP verifier benchmarks speed and checks correctness.",
+  "hidden_tests": "Input file generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "numeric_tolerance": 1e-06,
+  "category": "independant-materiel",
+  "pedagogy": {
+    "1_protocole": "Multiply two 2x2 arrays with as few multiplications as possible. Protocole : Count multiplications for 2x2; verify vs NumPy on 1000 instances. Unit: multiplications.",
+    "2_limite_actuelle": "Record actuel : 7 multiplications (proven optimal) - detenu par Strassen (1969) (source : Strassen 1969, founding paper (Wikipedia), https://en.wikipedia.org/wiki/Strassen_algorithm).",
+    "3_impact": "The basis of all fast methods: understand and reproduce Strassen.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  }
+}

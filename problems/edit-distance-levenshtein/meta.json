@@ -1,0 +1,55 @@
+{
+  "id": "edit-distance-levenshtein",
+  "number": 31,
+  "title": "Compute the distance between two million-character texts, faster",
+  "family": "Text",
+  "problem": "Edit distance (Levenshtein)",
+  "summary": "The minimum number of changes to turn one text into another.",
+  "difficulty": "Medium",
+  "points": 50,
+  "record": {
+    "holder": "edlib (Martin Sosic, bit-parallel Myers)",
+    "value": "Baseline = edlib 1.2.7, measured at launch",
+    "unit": "GB/s",
+    "source_name": "edlib, MIT licence",
+    "source_url": "https://github.com/Martinsos/edlib"
+  },
+  "measurement_protocol": "Levenshtein distance on a 256 MiB corpus of 1 020 x 1 020 DNA pairs (B is A with ~4 % substitutions) on one pinned core; correctness = same distances (FNV-1a-64 checksum). Unit: GB/s (corpus bytes / time).",
+  "statement": "The minimum number of changes to turn one text into another.",
+  "real_world_gain": "Spell checkers, DNA comparison, code diff.",
+  "verification": "Same distances as the reference on hidden seeded corpora, then timing.",
+  "verification_tools": "edlib reference oracle (Debian 13) + hidden corpus generator + benchmark + Docker",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> the file is a corpus of fixed 2048-byte records: uint32 LE lenA, uint32 LE lenB, A (lenA bytes), B (lenB bytes), zero padding. Official records have lenA = lenB = 1020. Compute the unit-cost Levenshtein distance of A vs B for every complete record (in file order) and print the FNV-1a-64 checksum of those distances written as little-endian uint32 values, as 16 lowercase hex characters followed by a newline - byte-identical to the reference oracle (edlib 1.2.7, global/Needleman-Wunsch, unit costs).",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "The minimum number of changes to turn one text into another. Protocole : Levenshtein distance on two hidden 1M-char texts; correctness = same distance. Unit: seconds.",
+    "2_limite_actuelle": "Record actuel : O(nm/w) with Myers' bit-vector (1999) - detenu par Myers bit-vector algorithm (1999) (source : Myers, ACM J. 1999 (DOI 10.1145/316542.316550), https://doi.org/10.1145/316542.316550).",
+    "3_impact": "Spell checkers, DNA comparison, code diff.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "mesure_programmee",
+  "speed_protocol": {
+    "oracle": [
+      "/opt/ref/ref_oracle",
+      "{file}"
+    ],
+    "solution_argv": [
+      "{sol}",
+      "{file}"
+    ],
+    "benchmark_bytes": 268435456,
+    "corpus_seed": "a4b-official-corpus-v1",
+    "runs": 5,
+    "margin": 0.05,
+    "pattern": null
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "lossless-generic-compression",
+  "number": 4,
+  "title": "Compress any file better than zstd without losing a single bit",
+  "family": "Compression",
+  "problem": "Lossless generic compression",
+  "summary": "Shrink a file without losing a single bit.",
+  "difficulty": "Medium",
+  "points": 50,
+  "record": {
+    "holder": "zstd (Meta), brotli (Google), lz4",
+    "value": "Baseline = zstd --ultra -22, ratio measured at launch on the platform corpus",
+    "unit": "GB/s",
+    "source_name": "zstd (Meta), official repo",
+    "source_url": "https://github.com/facebook/zstd"
+  },
+  "measurement_protocol": "Compress enwik8 (100 MB); decompress and byte-compare. Unit: compressed size in bytes (ratio).",
+  "statement": "Shrink a file without losing a single bit.",
+  "real_world_gain": "A 100 GB game downloaded in 30 minutes instead of an hour; cloud backups twice cheaper.",
+  "verification": "Compress then decompress: must be identical bit by bit; measure the ratio.",
+  "verification_tools": "zstd/lz4/brotli CLIs + byte-compare script, Docker",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> print a raw DEFLATE (zlib) stream of the file's bytes to stdout (binary). The verifier decompresses your output and requires it to equal the input byte-for-byte, then times you against zlib level 6.",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "mode": "timed_check",
+  "category": "independant-materiel",
+  "pedagogy": {
+    "1_protocole": "Shrink a file without losing a single bit. Protocole : Compress enwik8 (100 MB); decompress and byte-compare. Unit: compressed size in bytes (ratio).",
+    "2_limite_actuelle": "Record actuel : Baseline = zstd --ultra -22, ratio measured at launch on the platform corpus - detenu par zstd (Meta), brotli (Google), lz4 (source : zstd (Meta), official repo, https://github.com/facebook/zstd).",
+    "3_impact": "A 100 GB game downloaded in 30 minutes instead of an hour; cloud backups twice cheaper.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  }
+}

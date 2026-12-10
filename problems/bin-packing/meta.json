@@ -1,0 +1,41 @@
+{
+  "id": "bin-packing",
+  "number": 30,
+  "title": "Pack boxes with fewer boxes than the best known heuristic",
+  "family": "Combinatorial optimization",
+  "problem": "Bin packing",
+  "summary": "Fit objects into the fewest boxes possible.",
+  "difficulty": "Hard",
+  "points": 200,
+  "record": {
+    "holder": "FunSearch (Google DeepMind, 2023)",
+    "value": "Best known online bin-packing heuristics (FunSearch 2023 improved them)",
+    "unit": "GB/s",
+    "source_name": "Romera-Paredes et al., Nature 2023 (FunSearch)",
+    "source_url": "https://www.nature.com/articles/s41586-023-06782-4"
+  },
+  "measurement_protocol": "Bin packing on hidden instances (10,000 items); correctness = valid packing; score = number of bins.",
+  "statement": "Fit objects into the fewest boxes possible.",
+  "real_world_gain": "Logistics, cloud (fewer servers), industrial cutting: direct savings.",
+  "verification": "The solution must pack into fewer boxes than the reference, proven by the packing itself.",
+  "verification_tools": "Hidden instance generator + packing verifier",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> first line 'C N' (bin capacity, item count), then N item sizes. Print m (number of bins), then m lines: '<count> <item indices...>' (0-based) listing the items in each bin. The verifier checks every item appears exactly once and no bin exceeds C; score = m, FEWER bins is better (first-fit-decreasing baseline).",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "mode": "check",
+  "lower_is_better": true,
+  "category": "independant-materiel",
+  "pedagogy": {
+    "1_protocole": "Fit objects into the fewest boxes possible. Protocole : Bin packing on hidden instances (10,000 items); correctness = valid packing; score = number of bins.",
+    "2_limite_actuelle": "Record actuel : Best known online bin-packing heuristics (FunSearch 2023 improved them) - detenu par FunSearch (Google DeepMind, 2023) (source : Romera-Paredes et al., Nature 2023 (FunSearch), https://www.nature.com/articles/s41586-023-06782-4).",
+    "3_impact": "Logistics, cloud (fewer servers), industrial cutting: direct savings.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  }
+}

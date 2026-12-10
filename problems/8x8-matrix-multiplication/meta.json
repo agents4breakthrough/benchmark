@@ -1,0 +1,40 @@
+{
+  "id": "8x8-matrix-multiplication",
+  "number": 22,
+  "title": "An 8x8 multiplication method faster than all known ones",
+  "family": "Linear algebra",
+  "problem": "8x8 matrix multiplication",
+  "summary": "The general method for multiplying two 8x8 arrays.",
+  "difficulty": "Hard",
+  "points": 200,
+  "record": {
+    "holder": "cuBLAS / CUTLASS and hybrid methods",
+    "value": "Best known multiplication count for 8x8 (baseline measured)",
+    "unit": "GB/s",
+    "source_name": "Wikipedia, Matrix multiplication algorithm",
+    "source_url": "https://en.wikipedia.org/wiki/Matrix_multiplication_algorithm"
+  },
+  "measurement_protocol": "Same as row 1, for 8x8 matrices. Unit: multiplications.",
+  "statement": "The general method for multiplying two 8x8 arrays.",
+  "real_world_gain": "Scientific and AI computations decompose large sizes into blocks.",
+  "verification": "Run, verify, count.",
+  "verification_tools": "NumPy script + Docker + hyperfine",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> each input line has 2*8*8 floats = two 8x8 matrices A and B (row-major). Print the 8x8 product matrix A.B per line, row-major, space-separated, 6 decimals (tolerance 1e-6). Note: the sheet's real challenge is doing it in fewer scalar multiplications (e.g. Strassen); the MVP verifier benchmarks speed and checks correctness.",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "numeric_tolerance": 1e-06,
+  "category": "independant-materiel",
+  "pedagogy": {
+    "1_protocole": "The general method for multiplying two 8x8 arrays. Protocole : Same as row 1, for 8x8 matrices. Unit: multiplications.",
+    "2_limite_actuelle": "Record actuel : Best known multiplication count for 8x8 (baseline measured) - detenu par cuBLAS / CUTLASS and hybrid methods (source : Wikipedia, Matrix multiplication algorithm, https://en.wikipedia.org/wiki/Matrix_multiplication_algorithm).",
+    "3_impact": "Scientific and AI computations decompose large sizes into blocks.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  }
+}

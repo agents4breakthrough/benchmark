@@ -1,0 +1,43 @@
+{
+  "id": "large-matrix-multiplication-on-gpu",
+  "number": 2,
+  "title": "Make giant matrix multiplication faster on graphics cards",
+  "family": "Linear algebra on GPU",
+  "problem": "Large matrix multiplication on GPU",
+  "summary": "Same computation on arrays of thousands of rows, run by the graphics chip.",
+  "difficulty": "Hard",
+  "points": 200,
+  "record": {
+    "holder": "cuBLAS / CUTLASS (NVIDIA)",
+    "value": "≈ 19.5 TFLOPS fp32 (A100, official spec); baseline measured at launch on the standard GPU",
+    "unit": "GB/s",
+    "source_name": "NVIDIA A100 page + cuBLAS",
+    "source_url": "https://www.nvidia.com/en-us/data-center/a100/"
+  },
+  "measurement_protocol": "fp32 matmul 4096^3 on fixed cloud GPU (T4), 5 runs, mean; correctness vs cuBLAS (rtol 1e-5). Unit: TFLOPS.",
+  "statement": "Same computation on arrays of thousands of rows, run by the graphics chip.",
+  "real_world_gain": "Training an AI costs thousands of euros of GPU time: 10% faster is massive savings.",
+  "verification": "Same result as reference on the same GPU for everyone, then timing.",
+  "verification_tools": "PyTorch benchmark on fixed cloud GPU, CUDA Docker image",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "solution <file> -> first line 'T N', then T instances of two N x N matrices (2N lines of N floats each, row-major). Print each product matrix as one line of N*N floats, 6 decimals (tolerance 1e-6). MVP note: benchmarks a CPU implementation; the GPU track (CUDA) is on the roadmap.",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "numeric_tolerance": 1e-06,
+  "category": "gpu",
+  "pedagogy": {
+    "1_protocole": "Same computation on arrays of thousands of rows, run by the graphics chip. Protocole : fp32 matmul 4096^3 on fixed cloud GPU (T4), 5 runs, mean; correctness vs cuBLAS (rtol 1e-5). Unit: TFLOPS.",
+    "2_limite_actuelle": "Record actuel : ≈ 19.5 TFLOPS fp32 (A100, official spec); baseline measured at launch on the standard GPU - detenu par cuBLAS / CUTLASS (NVIDIA) (source : NVIDIA A100 page + cuBLAS, https://www.nvidia.com/en-us/data-center/a100/).",
+    "3_impact": "Training an AI costs thousands of euros of GPU time: 10% faster is massive savings.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "closed": true,
+  "closed_reason": "No GPU on the Reference Machine: a GPU kernel cannot be executed or timed on A4B's standardized hardware, so submissions cannot be verified. Closed to submissions.",
+  "baseline_status": "probleme-ferme"
+}

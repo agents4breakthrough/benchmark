@@ -1,0 +1,56 @@
+{
+  "id": "sparse-matrix-vector-multiply-spmv",
+  "number": 27,
+  "title": "Multiply a giant sparse matrix by a vector, faster",
+  "family": "Sparse linear algebra",
+  "problem": "Sparse matrix-vector multiply (SpMV)",
+  "summary": "Multiply a mostly-empty matrix by a vector, for giant graphs.",
+  "difficulty": "Medium",
+  "points": 50,
+  "record": {
+    "holder": "CSR formats (SuiteSparse)",
+    "value": "Baseline = CSR SpMV (SuiteSparse), measured at launch",
+    "unit": "GB/s",
+    "source_name": "SuiteSparse (Tim Davis), official repo",
+    "source_url": "https://github.com/DrTimothyAldenDavis/SuiteSparse"
+  },
+  "measurement_protocol": "SpMV on hidden sparse matrices (1e9 nonzeros); correctness vs scipy.sparse. Unit: GFLOP/s.",
+  "statement": "Multiply a mostly-empty matrix by a vector, for giant graphs.",
+  "real_world_gain": "Social networks, PageRank, physics simulations: giant graphs are everywhere.",
+  "verification": "Same result + timing on hidden sparse matrices.",
+  "verification_tools": "scipy.sparse as reference, benchmark",
+  "submission_method": "API",
+  "languages": [
+    "python",
+    "c"
+  ],
+  "solution_contract": "The verifier runs: solution <file>\nThe file is a MatrixMarket coordinate file (banner line, '%' comment lines, size line 'M N NNZ', then NNZ lines 'row col value' with 0-based indices). Compute y = A.x with the deterministic vector x[j] = (((j*2654435761) mod 2^32) >> 8)/2^24*2-1 and print the FNV-1a-64 checksum of the 8-byte little-endian int64 value llround(y[i]*1e6) for every y[i] in row order, as 16 lowercase hex chars followed by a newline - byte-identical to the reference oracle (CSparse/SuiteSparse).",
+  "hidden_tests": "Input generated inside the sandbox from a per-submission random seed (env A4B_SEED, server-side only, never exposed).",
+  "mvp_reference_note": "MVP reference is a Python script (ref.py) in the image; the sheet's named tool is the production target.",
+  "numeric_tolerance": 1e-06,
+  "category": "vitesse",
+  "pedagogy": {
+    "1_protocole": "Multiply a mostly-empty matrix by a vector, for giant graphs. Protocole : SpMV on hidden sparse matrices (1e9 nonzeros); correctness vs scipy.sparse. Unit: GFLOP/s.",
+    "2_limite_actuelle": "Record actuel : Baseline = CSR SpMV (SuiteSparse), measured at launch - detenu par CSR formats (SuiteSparse) (source : SuiteSparse (Tim Davis), official repo, https://github.com/DrTimothyAldenDavis/SuiteSparse).",
+    "3_impact": "Social networks, PageRank, physics simulations: giant graphs are everywhere.",
+    "4_record_concret": "Un nouveau record = un code soumis qui depasse la baseline officielle X (meilleure code mondial mesure sur la Reference Machine) au-dela de la marge de confiance de 5 %, sur le meme corpus cache, apres verification de la correction.",
+    "5_pistes": "Noyau SIMD (AVX2/AVX-512) avec dispatch interne + repli scalaire obligatoire, moins d'instructions par octet, chemin rapide pour le cas frequent, lecture mmap, I/O optimisees.",
+    "6_verification": "La plateforme ne croit jamais un chiffre annonce : elle recompile votre code (gcc -O3, flags figes) et le re-mesure elle-meme sur la Reference Machine (coeur epingle, 4 Go, 5 runs, moyenne geometrique), apres avoir verifie la correction sur des tests caches seedes (graine cote serveur, jamais exposee). Voir /reference-machine."
+  },
+  "baseline_status": "mesure_programmee",
+  "speed_protocol": {
+    "oracle": [
+      "/opt/ref/ref_oracle",
+      "{file}"
+    ],
+    "solution_argv": [
+      "{sol}",
+      "{file}"
+    ],
+    "benchmark_bytes": 268435456,
+    "corpus_seed": "a4b-official-corpus-v1",
+    "runs": 5,
+    "margin": 0.05,
+    "pattern": null
+  }
+}
